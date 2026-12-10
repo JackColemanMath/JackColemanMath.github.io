@@ -2,14 +2,23 @@
 layout: page
 permalink: /teaching/
 title: teaching
-description: Course materials, schedules, and resources for classes taught.
+description: Course materials and practice resources.
 nav: true
 nav_order: 3
-calendar: true
 ---
 
-This page displays a collection of courses with detailed schedules, materials, and resources. You can organize your courses by years, terms, or topics.
-
-{% include calendar.liquid calendar_id='test@gmail.com' timezone='Asia/Shanghai' %}
-
-{% include courses.liquid %}
+<div class="card">
+  <div class="card-body">
+    <h2 class="card-title">MATH 3304 — Elementary Differential Equations</h2>
+    <p>Missouri University of Science and Technology</p>
+    <p>Practice problems, solutions, and worked examples organised by topic and exam.</p>
+    <ul>
+      <li><a href="{{ '/teaching/math-3304/derivatives-and-integration/' | relative_url }}">Derivatives and Integration Techniques</a></li>
+      <li><a href="{{ '/teaching/math-3304/linear-algebra/' | relative_url }}">Linear Algebra Techniques</a></li>
+      <li><a href="{{ '/teaching/math-3304/exam-1/' | relative_url }}">Exam 1</a></li>
+      <li><a href="{{ '/teaching/math-3304/exam-2/' | relative_url }}">Exam 2</a></li>
+      <li><a href="{{ '/teaching/math-3304/exam-3/' | relative_url }}">Exam 3</a></li>
+      <li><a href="{{ '/teaching/math-3304/final-exam/' | relative_url }}">Final Exam</a></li>
+    </ul>
+  </div>
+</div>

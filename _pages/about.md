@@ -21,4 +21,8 @@ My research interests lie in numerical analysis, scientific computing, and dynam
 I teach MATH 3304: Elementary Differential Equations at Missouri S&T.
 
 **Email:** [jlcc7w@mst.edu](mailto:jlcc7w@mst.edu)  
-**Office:** 303 Rolla Building
+**Office:** Room 303, Rolla Building  
+Department of Mathematics and Statistics  
+Missouri University of Science and Technology  
+400 W. 12th Street  
+Rolla, MO 65409, USA
