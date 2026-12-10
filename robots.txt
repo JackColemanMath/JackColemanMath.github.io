@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://jackcolemanmath.github.io/sitemap.xml
