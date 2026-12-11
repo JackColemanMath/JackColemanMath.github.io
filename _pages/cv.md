@@ -42,7 +42,7 @@ toc:
 **{{ cv.name }}**  
 PhD Candidate, Applied & Computational Mathematics  
 {{ cv.location }}  
-[{{ cv.email }}](mailto:{{ cv.email }}) · [LinkedIn](https://www.linkedin.com/in/jack-coleman-a9184232a/)
+[{{ cv.email }}](mailto:{{ cv.email }}) · [LinkedIn](https://www.linkedin.com/in/jack-coleman-a9184232a/) · [YouTube](https://www.youtube.com/@JackColemanMST)
 
 </div>
 
