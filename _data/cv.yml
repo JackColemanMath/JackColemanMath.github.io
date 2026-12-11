@@ -1,9 +1,7 @@
 cv:
   name: Jack Coleman
-  label: PhD Candidate, Applied & Computational Mathematics
   email: jlcc7w@mst.edu
   location: Rolla, MO, USA
-  summary: PhD candidate focused on nonlinear dynamics, chaos, long-time statistics, energy-stable time-stepping, and convergence analysis for chaotic models.
 
   social_networks:
     - network: LinkedIn
