@@ -43,7 +43,7 @@ Rolla, MO 65409, USA
 
 Outside of mathematics, golf has been a major part of my life. I played collegiate golf for four years at Davis & Elkins College and for two years at Missouri S&T. I also served as an assistant coach for the Missouri S&T men's golf program during the 2025–2026 academic year.
 
-{% assign gallery = "golf-team.webp|Missouri S&T men's golf — 2025 GLVC champions;golf-award.webp|Golf recognition at Missouri S&T;golf-coaching-1.jpg|Coaching on the golf course;golf-coaching-2.webp|Working with a golfer at Missouri S&T;celebration-of-nations.webp|Celebration of Nations — representing England;new-york.webp|New York City" | split: ";" %}
+{% assign gallery = "golf-team.jpg|Missouri S&T men's golf — 2025 GLVC champions;golf-award.jpg|Golf recognition at Missouri S&T;golf-coaching-1.jpg|Coaching on the golf course;golf-coaching-2.jpg|Working with a golfer at Missouri S&T;celebration-of-nations.jpg|Celebration of Nations — representing England;new-york.jpg|New York City" | split: ";" %}
 {% assign gallery_count = 0 %}
 {% for entry in gallery %}
   {% assign parts = entry | split: "|" %}
