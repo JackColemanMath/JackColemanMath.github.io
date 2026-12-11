@@ -27,7 +27,7 @@ PhD Candidate, Applied & Computational Mathematics
 
 {% for item in cv.sections.Education %}
 <div class="row mb-3">
-<div class="col-md-3 text-muted">{{ item.start_date | date: "%b %Y" }} – {% if item.end_date == "present" %}Present{% else %}{{ item.end_date | date: "%b %Y" }}{% endif %}</div>
+<div class="col-md-3 text-muted">{% assign start_display = item.start_date | append: "-01" %}{{ start_display | date: "%b %Y" }} – {% if item.end_date == "present" %}Present{% else %}{% assign end_display = item.end_date | append: "-01" %}{{ end_display | date: "%b %Y" }}{% endif %}</div>
 <div class="col-md-9" markdown="1">
 
 **{{ item.degree }} — {{ item.area }}**  
@@ -49,7 +49,7 @@ PhD Candidate, Applied & Computational Mathematics
 
 {% for item in cv.sections.Experience %}
 <div class="row mb-3">
-<div class="col-md-3 text-muted">{{ item.start_date | date: "%b %Y" }} – {% if item.end_date == "present" %}Present{% else %}{{ item.end_date | date: "%b %Y" }}{% endif %}</div>
+<div class="col-md-3 text-muted">{% assign start_display = item.start_date | append: "-01" %}{{ start_display | date: "%b %Y" }} – {% if item.end_date == "present" %}Present{% else %}{% assign end_display = item.end_date | append: "-01" %}{{ end_display | date: "%b %Y" }}{% endif %}</div>
 <div class="col-md-9" markdown="1">
 
 **{{ item.position }}**  
@@ -89,7 +89,7 @@ PhD Candidate, Applied & Computational Mathematics
 
 {% for item in cv.sections.Presentations %}
 <div class="row mb-3">
-<div class="col-md-3 text-muted">{{ item.date | date: "%b %Y" }}</div>
+<div class="col-md-3 text-muted">{% assign date_display = item.date | append: "" %}{% if date_display.size == 7 %}{% assign date_display = date_display | append: "-01" %}{% endif %}{{ date_display | date: "%B %Y" }}</div>
 <div class="col-md-9" markdown="1">
 
 **{{ item.name }}**  
@@ -123,7 +123,7 @@ PhD Candidate, Applied & Computational Mathematics
 
 {% for item in cv.sections.Certificates %}
 <div class="row mb-3">
-<div class="col-md-3 text-muted">{{ item.date | date: "%b %Y" }}</div>
+<div class="col-md-3 text-muted">{% assign date_display = item.date | append: "" %}{% if date_display.size == 7 %}{% assign date_display = date_display | append: "-01" %}{% endif %}{{ date_display | date: "%B %Y" }}</div>
 <div class="col-md-9" markdown="1">
 
 **{{ item.name }}**  
