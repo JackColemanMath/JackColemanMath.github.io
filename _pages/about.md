@@ -22,6 +22,7 @@ I teach MATH 3304: Elementary Differential Equations at Missouri S&T.
 
 **Email:** [jlcc7w@mst.edu](mailto:jlcc7w@mst.edu)  
 **LinkedIn:** [Jack Coleman](https://www.linkedin.com/in/jack-coleman-a9184232a/)  
+**YouTube:** [Jack Coleman MST](https://www.youtube.com/@JackColemanMST)  
 **Office:** Room 303, Rolla Building  
 Department of Mathematics and Statistics  
 Missouri University of Science and Technology  
