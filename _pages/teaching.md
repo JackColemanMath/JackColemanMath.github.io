@@ -2,12 +2,11 @@
 layout: page
 permalink: /teaching/
 title: Teaching
-description: Course materials and practice resources.
+description: >-
+  All teaching materials provided on this website have been independently prepared and are intended as supplementary resources to the official course materials available on Canvas. They are not a substitute for the official course materials, assignments, or announcements on Canvas.
 nav: true
 nav_order: 3
 ---
-
-All teaching materials provided on this website have been independently prepared and are intended as supplementary resources to the official course materials available on Canvas. They are not a substitute for the official course materials, assignments, or announcements on Canvas.
 
 <div class="card">
   <div class="card-body">
