@@ -10,6 +10,7 @@ toc:
 ---
 
 {% assign cv = site.data.cv.cv %}
+{% assign photo_paths = site.static_files | map: "path" %}
 {% assign cv_months = "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" | split: "," %}
 
 <style>
@@ -118,7 +119,7 @@ PhD Candidate, Applied & Computational Mathematics
 <div class="cv-entry-body" markdown="1">
 
 **{{ item.name }}**  
-{{ item.summary }}
+{{ item.summary }}{% for photo in item.photos %}{% assign photo_path = photo.file | prepend: "/assets/img/personal-photos/" %}{% if photo_paths contains photo_path %} · <a href="{{ photo_path | relative_url }}">{{ photo.label | escape }}</a>{% endif %}{% endfor %}
 
 </div>
 </div>
@@ -135,7 +136,7 @@ PhD Candidate, Applied & Computational Mathematics
 <div class="cv-entry-body" markdown="1">
 
 **{{ item.name }}**{% if item.summary %}  
-{{ item.summary }}{% endif %}
+{{ item.summary }}{% endif %}{% for photo in item.photos %}{% assign photo_path = photo.file | prepend: "/assets/img/personal-photos/" %}{% if photo_paths contains photo_path %} · <a href="{{ photo_path | relative_url }}">{{ photo.label | escape }}</a>{% endif %}{% endfor %}
 
 </div>
 </div>
