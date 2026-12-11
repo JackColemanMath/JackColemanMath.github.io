@@ -10,6 +10,7 @@ toc:
 ---
 
 {% assign cv = site.data.cv.cv %}
+{% assign cv_months = "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" | split: "," %}
 
 <div class="cv">
 <div class="card mt-3 p-3" markdown="1">
@@ -27,7 +28,7 @@ PhD Candidate, Applied & Computational Mathematics
 
 {% for item in cv.sections.Education %}
 <div class="row mb-3">
-<div class="col-md-3 text-muted">{% assign start_display = item.start_date | append: "-01" %}{{ start_display | date: "%b %Y" }} – {% if item.end_date == "present" %}Present{% else %}{% assign end_display = item.end_date | append: "-01" %}{{ end_display | date: "%b %Y" }}{% endif %}</div>
+<div class="col-md-3 text-muted">{% assign cv_date = item.start_date | append: "" %}{% if cv_date.size >= 7 %}{% assign cv_month_index = cv_date | slice: 5, 2 | minus: 1 %}{{ cv_months[cv_month_index] }} {{ cv_date | slice: 0, 4 }}{% else %}{{ cv_date }}{% endif %} – {% if item.end_date == "present" %}Present{% else %}{% assign cv_date = item.end_date | append: "" %}{% if cv_date.size >= 7 %}{% assign cv_month_index = cv_date | slice: 5, 2 | minus: 1 %}{{ cv_months[cv_month_index] }} {{ cv_date | slice: 0, 4 }}{% else %}{{ cv_date }}{% endif %}{% endif %}</div>
 <div class="col-md-9" markdown="1">
 
 **{{ item.degree }} — {{ item.area }}**  
@@ -49,7 +50,7 @@ PhD Candidate, Applied & Computational Mathematics
 
 {% for item in cv.sections.Experience %}
 <div class="row mb-3">
-<div class="col-md-3 text-muted">{% assign start_display = item.start_date | append: "-01" %}{{ start_display | date: "%b %Y" }} – {% if item.end_date == "present" %}Present{% else %}{% assign end_display = item.end_date | append: "-01" %}{{ end_display | date: "%b %Y" }}{% endif %}</div>
+<div class="col-md-3 text-muted">{% assign cv_date = item.start_date | append: "" %}{% if cv_date.size >= 7 %}{% assign cv_month_index = cv_date | slice: 5, 2 | minus: 1 %}{{ cv_months[cv_month_index] }} {{ cv_date | slice: 0, 4 }}{% else %}{{ cv_date }}{% endif %} – {% if item.end_date == "present" %}Present{% else %}{% assign cv_date = item.end_date | append: "" %}{% if cv_date.size >= 7 %}{% assign cv_month_index = cv_date | slice: 5, 2 | minus: 1 %}{{ cv_months[cv_month_index] }} {{ cv_date | slice: 0, 4 }}{% else %}{{ cv_date }}{% endif %}{% endif %}</div>
 <div class="col-md-9" markdown="1">
 
 **{{ item.position }}**  
@@ -71,7 +72,7 @@ PhD Candidate, Applied & Computational Mathematics
 
 {% for item in cv.sections.Publications %}
 <div class="row mb-3">
-<div class="col-md-3 text-muted">{{ item.date }}</div>
+<div class="col-md-3 text-muted">{% assign cv_date = item.date | append: "" %}{% if cv_date.size >= 7 %}{% assign cv_month_index = cv_date | slice: 5, 2 | minus: 1 %}{{ cv_months[cv_month_index] }} {{ cv_date | slice: 0, 4 }}{% else %}{{ cv_date }}{% endif %}</div>
 <div class="col-md-9" markdown="1">
 
 **[{{ item.title }}]({{ item.url }})**  
@@ -89,7 +90,7 @@ PhD Candidate, Applied & Computational Mathematics
 
 {% for item in cv.sections.Presentations %}
 <div class="row mb-3">
-<div class="col-md-3 text-muted">{% assign date_display = item.date | append: "" %}{% if date_display.size == 7 %}{% assign date_display = date_display | append: "-01" %}{% endif %}{{ date_display | date: "%B %Y" }}</div>
+<div class="col-md-3 text-muted">{% assign cv_date = item.date | append: "" %}{% if cv_date.size >= 7 %}{% assign cv_month_index = cv_date | slice: 5, 2 | minus: 1 %}{{ cv_months[cv_month_index] }} {{ cv_date | slice: 0, 4 }}{% else %}{{ cv_date }}{% endif %}</div>
 <div class="col-md-9" markdown="1">
 
 **{{ item.name }}**  
@@ -106,7 +107,7 @@ PhD Candidate, Applied & Computational Mathematics
 
 {% for item in cv.sections.Awards %}
 <div class="row mb-3">
-<div class="col-md-3 text-muted">{{ item.date }}</div>
+<div class="col-md-3 text-muted">{% assign cv_date = item.date | append: "" %}{% if cv_date.size >= 7 %}{% assign cv_month_index = cv_date | slice: 5, 2 | minus: 1 %}{{ cv_months[cv_month_index] }} {{ cv_date | slice: 0, 4 }}{% else %}{{ cv_date }}{% endif %}</div>
 <div class="col-md-9" markdown="1">
 
 **{{ item.name }}**{% if item.summary %}  
@@ -123,7 +124,7 @@ PhD Candidate, Applied & Computational Mathematics
 
 {% for item in cv.sections.Certificates %}
 <div class="row mb-3">
-<div class="col-md-3 text-muted">{% assign date_display = item.date | append: "" %}{% if date_display.size == 7 %}{% assign date_display = date_display | append: "-01" %}{% endif %}{{ date_display | date: "%B %Y" }}</div>
+<div class="col-md-3 text-muted">{% assign cv_date = item.date | append: "" %}{% if cv_date.size >= 7 %}{% assign cv_month_index = cv_date | slice: 5, 2 | minus: 1 %}{{ cv_months[cv_month_index] }} {{ cv_date | slice: 0, 4 }}{% else %}{{ cv_date }}{% endif %}</div>
 <div class="col-md-9" markdown="1">
 
 **{{ item.name }}**  
