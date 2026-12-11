@@ -58,6 +58,17 @@ cv:
           - Individual and group tutoring in College Algebra, Calculus, Linear Algebra, and Real Analysis.
 
     Publications:
+      - title: An integral collocation matrix method for continuous population models across saddle-node and Hopf bifurcations
+        authors:
+          - Beyza Cetin
+          - Jack Coleman
+          - Md. Mutakabbir Khan
+        journal: arXiv preprint
+        publisher: arXiv
+        date: 2026-12
+        releaseDate: 2026-12
+        url: https://arxiv.org/abs/2612.13967
+        summary: "arXiv:2612.13967."
       - title: An efficient scheme for approximating long-time dynamics of a class of non-linear models
         authors:
           - Jack Coleman
