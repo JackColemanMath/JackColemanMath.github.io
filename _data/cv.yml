@@ -86,12 +86,22 @@ cv:
       - name: A Second Order Unconditionally Stable Scheme for Long-Time Dynamics of Nonlinear Models
         date: 2026-10
         summary: SIAM Central States Section Annual Meeting
+        photos:
+          - file: siam-individual.jpg
+            label: Conference photo
+          - file: siam-presentation.webp
+            label: Presentation photo
       - name: Statistical Fidelity of a Structure-Preserving BDF2-mr-SAV Scheme for Long-Time Chaotic Models
         date: 2026-09
         summary: Graduate Seminar
       - name: Efficient Scheme for Approximating Long-Time Dynamics of a Class of Nonlinear Models
         date: 2026-07
         summary: 15th AIMS Conference — Athens, Greece
+        photos:
+          - file: aims-conference.webp
+            label: Conference photo
+          - file: aims-group.webp
+            label: Group photo
       - name: Efficient Scheme for Approximating Long-Time Dynamics of a Class of Nonlinear Models
         date: 2024-10
         summary: Graduate Seminar
@@ -100,10 +110,18 @@ cv:
       - name: Three Minute Thesis (3MT) Competition — Finalist
         date: 2026-11
         summary: 'Missouri University of Science and Technology · [Watch presentation on YouTube](https://youtu.be/ifonSUB1Y2Y)'
+        photos:
+          - file: 3mt-individual.webp
+            label: Finalist photo
+          - file: 3mt-beyza.webp
+            label: Presentation slide photo
       - name: MAGS Teaching Award Nominee
         date: 2026
       - name: Tom Akers GTA Excellence Award (Lecture Category) — Honorable Mention
         date: 2026
+        photos:
+          - file: tom-akers-award.webp
+            label: Award photo
       - name: Tom Akers GTA Excellence Award for Outstanding Teaching (Lecture Category)
         date: 2025
       - name: Academic Achievement Award
