@@ -1,20 +1,63 @@
 cv:
   name: Jack Coleman
-  label: PhD Candidate
+  label: PhD Candidate, Applied & Computational Mathematics
   email: jlcc7w@mst.edu
   location: Rolla, MO, USA
+  summary: PhD candidate focused on nonlinear dynamics, chaos, long-time statistics, energy-stable time-stepping, and convergence analysis for chaotic models.
+
+  social_networks:
+    - network: LinkedIn
+      username: jack-coleman-a9184232a
 
   sections:
     Education:
       - institution: Missouri University of Science and Technology
         location: Rolla, Missouri, USA
-        area: Mathematics
-        studyType: PhD (in progress)
+        area: Applied & Computational Mathematics
+        degree: PhD
+        studyType: PhD
+        start_date: 2023-08
+        end_date: present
+        highlights:
+          - "GPA: 4.00"
+          - "Advisors: John Singler and Xiaoming Wang."
+          - "Graduate coursework: ODE/PDE, Numerical Methods for Differential Equations, Matrix Theory, Complex Analysis, Functional Analysis, FEM, and Chaos and Nonlinear Dynamics."
+      - institution: Davis & Elkins College
+        location: Elkins, West Virginia, USA
+        area: Mathematics (Finance minor)
+        degree: BS
+        studyType: BS
+        start_date: 2019-08
+        end_date: 2023-05
+        highlights:
+          - "GPA: 3.93"
+          - "Capstone: Kinect-based golf simulator; ball-flight trajectory within 3% error."
 
     Experience:
       - company: Missouri University of Science and Technology
-        position: Instructor — MATH 3304, Elementary Differential Equations
+        position: Instructor / Teaching Assistant
         location: Rolla, Missouri, USA
+        start_date: 2024-08
+        end_date: present
+        highlights:
+          - "Instructor: College Algebra (Fall 2024); Elementary Differential Equations (Fall 2025, Spring 2026, Fall 2026)."
+          - "TA/Instructor: Calculus III (Spring 2024, Summer 2025); Calculus II (Summer 2026)."
+          - Prepared course materials, lectured, and graded.
+      - company: Missouri University of Science and Technology
+        position: Graduate Research Assistant
+        location: Rolla, Missouri, USA
+        start_date: 2023-08
+        end_date: 2024-08
+        highlights:
+          - Numerical analysis for chaotic systems, SAV/BDF schemes, and long-time statistics.
+          - Poster and Graduate Seminar presentation (2024).
+      - company: Learning Center, Davis & Elkins College
+        position: Mathematics Tutor
+        location: Elkins, West Virginia, USA
+        start_date: 2021-01
+        end_date: 2023-05
+        highlights:
+          - Individual and group tutoring in College Algebra, Calculus, Linear Algebra, and Real Analysis.
 
     Publications:
       - title: An efficient scheme for approximating long-time dynamics of a class of non-linear models
@@ -22,6 +65,62 @@ cv:
           - Jack Coleman
           - Daozhi Han
           - Xiaoming Wang
+        journal: Communications in Information and Systems
         publisher: Communications in Information and Systems
+        date: 2025
         releaseDate: 2025
+        doi: 10.4310/CIS.250823002701
         url: https://doi.org/10.4310/CIS.250823002701
+        summary: "25(2), 273–299."
+
+    Presentations:
+      - name: A Second Order Unconditionally Stable Scheme for Long-Time Dynamics of Nonlinear Models
+        date: 2026-10
+        summary: SIAM Central States Section Annual Meeting
+      - name: Statistical Fidelity of a Structure-Preserving BDF2-mr-SAV Scheme for Long-Time Chaotic Models
+        date: 2026-09
+        summary: Graduate Seminar
+      - name: Efficient Scheme for Approximating Long-Time Dynamics of a Class of Nonlinear Models
+        date: 2026-07
+        summary: 15th AIMS Conference — Athens, Greece
+      - name: Efficient Scheme for Approximating Long-Time Dynamics of a Class of Nonlinear Models
+        date: 2024-10
+        summary: Graduate Seminar
+
+    Awards:
+      - name: MAGS Teaching Award Nominee
+        date: 2026
+      - name: Tom Aker's GTA Excellence Award — Honorable Mention
+        date: 2026
+        summary: 2025–2026
+      - name: Tom Aker's GTA Excellence Award for Outstanding Teaching
+        date: 2025
+        summary: 2024–2025
+      - name: Academic Achievement Award
+        date: 2023
+        summary: Department of Mathematics, Physics & Product Design (2022–2023)
+      - name: Academic Achievement Award
+        date: 2022
+        summary: Department of Mathematics, Physics & Product Design (2021–2022)
+
+    Certificates:
+      - name: UM System Online Teaching Certificate
+        date: 2024-05-20
+        issuer: University of Missouri System
+      - name: Graduate Teaching Assistant Workshop
+        date: 2023-08
+        issuer: Missouri University of Science and Technology
+
+    Skills:
+      - label: Programming
+        name: Programming
+        details: MATLAB, Python, C#, R
+        keywords: MATLAB, Python, C#, R
+      - label: Tools
+        name: Tools
+        details: LaTeX, Excel, PowerPoint, Teams
+        keywords: LaTeX, Excel, PowerPoint, Teams
+      - label: Strengths
+        name: Strengths
+        details: Clear communication, analytical thinking, organisation
+        keywords: Clear communication, analytical thinking, organisation
