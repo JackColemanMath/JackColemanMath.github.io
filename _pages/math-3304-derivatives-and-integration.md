@@ -8,14 +8,14 @@ nav: false
 
 [← Back to MATH 3304]({{ '/teaching/' | relative_url }})
 
-## Problems
+## Differentiation
 
-Materials will be added here.
+- [Differentiation — Notes and Worked Examples (HTML)]({{ '/assets/html/math-3304/Differentiation_Techniques.html' | relative_url }})
+- Practice Problems — Coming soon
+- Solutions — Coming soon
 
-## Solutions
+## Integration
 
-Materials will be added here.
-
-## Worked examples
-
-Materials will be added here.
+- Notes and Worked Examples — Coming soon
+- Practice Problems — Coming soon
+- Solutions — Coming soon
