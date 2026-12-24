@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Jack Coleman">
+  <meta name="description" content="Math 3304 supplementary differentiation notes and worked examples.">
+  <title>Differentiation Techniques | Math 3304</title>
+  <style> 
+    :root { color-scheme: light; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.65; color: #202124; background: #ffffff; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-size: 1rem; }
+    .page { max-width: 53rem; margin-inline: auto; padding: 2rem clamp(1rem, 4vw, 2.5rem) 3rem; overflow-wrap: break-word; }
+    .skip-link { position: absolute; top: 0.5rem; left: 0.5rem; padding: 0.6rem 1rem; background: #ffffff; border: 2px solid currentColor; transform: translateY(-200%); z-index: 10; }
+    .skip-link:focus { transform: none; }
+    a { color: #174d8e; text-decoration: underline; text-underline-offset: 0.18em; }
+    a:visited { color: #553584; }
+    a:focus-visible, [tabindex]:focus-visible { outline: 3px solid #8d4900; outline-offset: 3px; }
+    h1, h2, h3 { line-height: 1.25; color: #202124; }
+    h1 { font-size: clamp(1.75rem, 5vw, 2.4rem); margin: 0 0 0.65rem; }
+    h2 { font-size: 1.5rem; margin: 2.3rem 0 0.65rem; scroll-margin-top: 1rem; }
+    h3 { font-size: 1.18rem; margin: 1.6rem 0 0.55rem; scroll-margin-top: 1rem; }
+    p { margin: 0.85rem 0; }
+    .document-header { border-bottom: 1px solid #9ca3af; padding-bottom: 1.1rem; margin-bottom: 1.25rem; }
+    .course, .subtitle { font-size: 1.05rem; margin: 0.3rem 0; }
+    .author { margin: 1rem 0 0; }
+    .supplementary { border-left: 4px solid #4b5563; background: #f3f4f6; padding: 0.8rem 1rem; }
+    nav { border: 1px solid #9ca3af; border-radius: 0.3rem; padding: 0.9rem 1.25rem; margin-block: 1.5rem 2rem; background: #f7f8fa; }
+    nav h2 { margin: 0 0 0.5rem; font-size: 1.25rem; }
+    ul, ol { padding-inline-start: 1.5rem; }
+    nav ul { margin: 0.35rem 0; }
+    nav li { margin: 0.2rem 0; }
+    nav a { display: inline; }
+    .equation { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0.2rem; margin: 0.5rem 0; }
+    math { font-size: 1.08em; overflow-wrap: normal; }
+    .equation > math { display: block; width: max-content; margin-inline: auto; }
+    annotation { display: none; }
+    @media (max-width: 480px) {
+      .page { padding-block-start: 1.25rem; }
+      nav { padding-inline: 0.85rem; }
+    }
+    @media print {
+      .page { max-width: none; padding: 0; }
+      .skip-link, nav { display: none; }
+      body { font-size: 11pt; color: #000; }
+      h2, h3 { break-after: avoid; }
+      p { orphans: 3; widows: 3; }
+      .equation { break-inside: avoid; overflow: visible; }
+      .supplementary { background: transparent; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="page">
+
+<header class="document-header">
+  <h1>Differentiation Techniques</h1>
+  <p class="course">Math 3304: Elementary Differential Equations</p>
+  <p class="subtitle">Differentiation Recap</p>
+  <p class="author">Jack Coleman<br>Missouri University of Science and Technology</p>
+</header>
+
+<p class="supplementary"><strong>Supplementary material.</strong> All material in these notes
+has been independently prepared and is supplementary to the course
+material provided on Canvas. These notes are intended to support, not
+replace, the official course materials.</p>
+<nav aria-labelledby="contents-heading">
+<h2 id="contents-heading">Contents</h2>
+<ul>
+<li><a href="#learning-objectives" id="toc-learning-objectives">Learning
+objectives</a></li>
+<li><a href="#definition-and-notation"
+id="toc-definition-and-notation">1. Definition and notation</a></li>
+<li><a href="#basic-differentiation-rules"
+id="toc-basic-differentiation-rules">2. Basic differentiation
+rules</a></li>
+<li><a href="#derivatives-of-elementary-functions"
+id="toc-derivatives-of-elementary-functions">3. Derivatives of
+elementary functions</a>
+<ul>
+<li><a href="#exponential-and-logarithmic-functions"
+id="toc-exponential-and-logarithmic-functions">Exponential and
+logarithmic functions</a></li>
+<li><a href="#trigonometric-functions"
+id="toc-trigonometric-functions">Trigonometric functions</a></li>
+</ul></li>
+<li><a href="#product-rule" id="toc-product-rule">4. Product
+rule</a></li>
+<li><a href="#quotient-rule" id="toc-quotient-rule">5. Quotient
+rule</a></li>
+<li><a href="#chain-rule" id="toc-chain-rule">6. Chain rule</a>
+<ul>
+<li><a href="#frequently-used-chain-rule-formulas"
+id="toc-frequently-used-chain-rule-formulas">Frequently used chain rule
+formulas</a></li>
+</ul></li>
+<li><a href="#combining-differentiation-rules"
+id="toc-combining-differentiation-rules">7. Combining differentiation
+rules</a></li>
+<li><a href="#higher-order-derivatives"
+id="toc-higher-order-derivatives">8. Higher-order derivatives</a></li>
+<li><a href="#implicit-differentiation"
+id="toc-implicit-differentiation">9. Implicit differentiation</a>
+<ul>
+<li><a href="#method-1-direct-differentiation"
+id="toc-method-1-direct-differentiation">Method 1: Direct
+differentiation</a></li>
+<li><a href="#method-2-partial-differentiation"
+id="toc-method-2-partial-differentiation">Method 2: Partial
+differentiation</a></li>
+</ul></li>
+<li><a href="#applications-to-differential-equations"
+id="toc-applications-to-differential-equations">10. Applications to
+differential equations</a></li>
+</ul>
+</nav>
+<main id="main-content" tabindex="-1">
+<h2 class="unnumbered" id="learning-objectives">Learning objectives</h2>
+<p>By the end of these notes, you should be able to:</p>
+<ul>
+<li><p>Differentiate powers, exponentials, logarithms and trigonometric
+functions.</p></li>
+<li><p>Apply the sum, constant multiple, product, quotient and chain
+rules, including combinations of these rules.</p></li>
+<li><p>Compute higher-order derivatives</p></li>
+<li><p>differentiate an implicit equation</p></li>
+</ul>
+<h2 class="unnumbered" id="definition-and-notation">1. Definition and
+notation</h2>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=f(x)</annotation></semantics></math>.
+The derivative of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+is defined by the limit
+<span class="equation" id="equation-1" tabindex="0" role="group" aria-label="Displayed equation 1 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>h</mi></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">f&#39;(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h},</annotation></semantics></math></span>
+provided that the limit exists. Geometrically, this is the slope of the
+tangent line to the graph of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+represents time, the derivative measures the instantaneous rate of
+change with respect to time.</p>
+<p>The notations
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f&#39;(x)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">y&#39;</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><annotation encoding="application/x-tex">\frac{dy}{dx}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac{d}{dx}f(x)</annotation></semantics></math>
+all denote the first derivative. We use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><annotation encoding="application/x-tex">\frac{d}{dx}</annotation></semantics></math>
+to indicate the operation of differentiating with respect to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.
+In differential equations, the independent variable is often
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>,
+in which case we write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y&#39;(t)</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><annotation encoding="application/x-tex">\frac{dy}{dt}</annotation></semantics></math>.</p>
+<p><strong>Problem.</strong> Using the limit definition of a derivative
+find the derivative of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f(x)=x^2</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Substitute the function into the limit
+definition and simplify before taking the limit:
+<span class="equation" id="equation-2" tabindex="0" role="group" aria-label="Displayed equation 2 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mo>lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><mi>h</mi></mfrac></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mo>lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>2</mn><mi>x</mi><mi>h</mi><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup></mrow><mi>h</mi></mfrac></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mo>lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+f&#39;(x)&amp;=\lim_{h\to0}\frac{(x+h)^2-x^2}{h}\\
+&amp;=\lim_{h\to0}\frac{2xh+h^2}{h}\\
+&amp;=\lim_{h\to0}(2x+h)=2x.
+\end{aligned}</annotation></semantics></math></span> Thus, the instantaneous
+rate of change of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mn>2</mn></msup><annotation encoding="application/x-tex">x^2</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">2x</annotation></semantics></math>.
+In practice, the rules below allow us to obtain this result directly. In
+Math 3304 we will not use this in practice. You will be expected to
+differentiate functions using differentiation rules. However, it is
+always important to recall the mathematical foundations before diving
+into our main content.</p>
+<h2 class="unnumbered" id="basic-differentiation-rules">2. Basic
+differentiation rules</h2>
+<p>Assume that the functions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+are differentiable and that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+is constant.</p>
+<p><span class="equation" id="equation-3" tabindex="0" role="group" aria-label="Displayed equation 3 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mi>c</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>0</mn></mtd><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">(constant rule)</mtext><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><msup><mi>x</mi><mi>n</mi></msup></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>n</mi><msup><mi>x</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mtd><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">(power rule)</mtext><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><mi>c</mi><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>c</mi><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">(constant multiple rule)</mtext><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>±</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>±</mo><mi>g</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">(sum and difference rules)</mtext><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\frac{d}{dx}c&amp;=0 &amp;&amp;\text{(constant rule)},\\
+\frac{d}{dx}x^n&amp;=nx^{n-1} &amp;&amp;\text{(power rule)},\\
+\frac{d}{dx}[cf(x)]&amp;=cf&#39;(x) &amp;&amp;\text{(constant multiple rule)},\\
+\frac{d}{dx}[f(x)\pm g(x)]&amp;=f&#39;(x)\pm g&#39;(x) &amp;&amp;\text{(sum and difference rules)}.
+\end{aligned}</annotation></semantics></math></span> The power rule applies
+wherever the real-valued power function is differentiable. For negative
+integer powers, exclude
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math>;
+for arbitrary real powers,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x&gt;0</annotation></semantics></math>
+is a sufficient domain.</p>
+<p><strong>Problem.</strong> Differentiate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4</mn><msup><mi>x</mi><mn>5</mn></msup><mo>−</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mfrac><mn>2</mn><mi>x</mi></mfrac><mo>−</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">f(x)=4x^5-3x^2+\frac{2}{x}-7</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x\ne 0</annotation></semantics></math></p>
+<p><strong>Solution.</strong> First rewrite the reciprocal as a negative
+power, then differentiate each term:
+<span class="equation" id="equation-4" tabindex="0" role="group" aria-label="Displayed equation 4 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>4</mn><msup><mi>x</mi><mn>5</mn></msup><mo>−</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><msup><mi>x</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>−</mo><mn>7</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>20</mn><msup><mi>x</mi><mn>4</mn></msup><mo>−</mo><mn>6</mn><mi>x</mi><mo>−</mo><mn>2</mn><msup><mi>x</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>20</mn><msup><mi>x</mi><mn>4</mn></msup><mo>−</mo><mn>6</mn><mi>x</mi><mo>−</mo><mfrac><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+f(x)&amp;=4x^5-3x^2+2x^{-1}-7,\\
+f&#39;(x)&amp;=20x^4-6x-2x^{-2}\\
+&amp;=20x^4-6x-\frac{2}{x^2}.
+\end{aligned}</annotation></semantics></math></span> The derivative is defined
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x\ne0</annotation></semantics></math>.</p>
+<p><strong>Problem.</strong> Differentiate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>3</mn><msqrt><mi>x</mi></msqrt><mo>−</mo><mfrac><mn>4</mn><msqrt><mi>x</mi></msqrt></mfrac></mrow><annotation encoding="application/x-tex">f(x)=3\sqrt{x}-\frac{4}{\sqrt{x}}</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x&gt;0</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Express both radicals as powers:
+<span class="equation" id="equation-5" tabindex="0" role="group" aria-label="Displayed equation 5 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><msup><mi>x</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><msup><mi>x</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><msup><mi>x</mi><mrow><mi>−</mi><mn>3</mn><mi>/</mi><mn>2</mn></mrow></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>3</mn><mrow><mn>2</mn><msqrt><mi>x</mi></msqrt></mrow></mfrac><mo>+</mo><mfrac><mn>2</mn><msup><mi>x</mi><mrow><mn>3</mn><mi>/</mi><mn>2</mn></mrow></msup></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+f(x)&amp;=3x^{1/2}-4x^{-1/2},\\
+f&#39;(x)&amp;=\frac{3}{2}x^{-1/2}+2x^{-3/2}\\
+&amp;=\frac{3}{2\sqrt{x}}+\frac{2}{x^{3/2}}.
+\end{aligned}</annotation></semantics></math></span> Notice that the negative
+sign of the second term becomes positive after multiplication by the
+exponent
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-1/2</annotation></semantics></math>.</p>
+<h2 class="unnumbered" id="derivatives-of-elementary-functions">3.
+Derivatives of elementary functions</h2>
+<h3 class="unnumbered"
+id="exponential-and-logarithmic-functions">Exponential and logarithmic
+functions</h3>
+<p>For a constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&gt;0</annotation></semantics></math>,
+the basic formulas are
+<span class="equation" id="equation-6" tabindex="0" role="group" aria-label="Displayed equation 6 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><msup><mi>e</mi><mi>x</mi></msup></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><msup><mi>a</mi><mi>x</mi></msup></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msup><mi>a</mi><mi>x</mi></msup><mo>ln</mo><mi>a</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>ln</mo><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>&gt;</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>ln</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>≠</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\frac{d}{dx}e^x&amp;=e^x, &amp; \frac{d}{dx}a^x&amp;=a^x\ln a,\\
+\frac{d}{dx}\ln x&amp;=\frac{1}{x}\quad(x&gt;0), &amp;
+\frac{d}{dx}\ln|x|&amp;=\frac{1}{x}\quad(x\ne0).
+\end{aligned}</annotation></semantics></math></span> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&gt;0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a\ne1</annotation></semantics></math>,
+the derivative of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mi>a</mi></msub><mi>x</mi></mrow><annotation encoding="application/x-tex">\log_a x</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>ln</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1/(x\ln a)</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x&gt;0</annotation></semantics></math>.</p>
+<h3 class="unnumbered" id="trigonometric-functions">Trigonometric
+functions</h3>
+<p>The following rules assume that angles are measured in radians. Each
+formula holds where the function is differentiable.
+<span class="equation" id="equation-7" tabindex="0" role="group" aria-label="Displayed equation 7 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>sin</mo><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo>cos</mo><mi>x</mi><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>cos</mo><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>−</mi><mo>sin</mo><mi>x</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>tan</mo><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msup><mo>sec</mo><mn>2</mn></msup><mi>x</mi><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>cot</mo><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>−</mi><msup><mo>csc</mo><mn>2</mn></msup><mi>x</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>sec</mo><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo>sec</mo><mi>x</mi><mo>tan</mo><mi>x</mi><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>csc</mo><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>−</mi><mo>csc</mo><mi>x</mi><mo>cot</mo><mi>x</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\frac{d}{dx}\sin x&amp;=\cos x, &amp; \frac{d}{dx}\cos x&amp;=-\sin x,\\
+\frac{d}{dx}\tan x&amp;=\sec^2 x, &amp; \frac{d}{dx}\cot x&amp;=-\csc^2 x,\\
+\frac{d}{dx}\sec x&amp;=\sec x\tan x, &amp; \frac{d}{dx}\csc x&amp;=-\csc x\cot x.
+\end{aligned}</annotation></semantics></math></span> Two useful inverse
+trigonometric derivatives are
+<span class="equation" id="equation-8" tabindex="0" role="group" aria-label="Displayed equation 8 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>arctan</mo><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>arcsin</mo><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mfrac><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\frac{d}{dx}\arctan x&amp;=\frac{1}{1+x^2},\\
+\frac{d}{dx}\arcsin x&amp;=\frac{1}{\sqrt{1-x^2}}\quad(-1&lt;x&lt;1).
+\end{aligned}</annotation></semantics></math></span></p>
+<p><strong>Problem.</strong> Differentiate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><msup><mi>e</mi><mi>x</mi></msup><mo>−</mo><mn>5</mn><mo>ln</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo>cos</mo><mi>x</mi><mo>−</mo><mo>tan</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">f(x)=2e^x-5\ln x+3\cos x-\tan x</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x&gt;0</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mi>x</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\cos x\ne0</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Apply the derivative of each elementary
+function separately:
+<span class="equation" id="equation-9" tabindex="0" role="group" aria-label="Displayed equation 9 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><msup><mi>e</mi><mi>x</mi></msup><mo>−</mo><mfrac><mn>5</mn><mi>x</mi></mfrac><mo>−</mo><mn>3</mn><mo>sin</mo><mi>x</mi><mo>−</mo><msup><mo>sec</mo><mn>2</mn></msup><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">f&#39;(x)=2e^x-\frac{5}{x}-3\sin x-\sec^2 x.</annotation></semantics></math></span>
+Note that the sign changes with the derivative of the cosine.</p>
+<h2 class="unnumbered" id="product-rule">4. Product rule</h2>
+<p>If two differentiable functions are multiplied together, then
+<span class="equation" id="equation-10" tabindex="0" role="group" aria-label="Displayed equation 10 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>g</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{d}{dx}[f(x)g(x)]=f&#39;(x)g(x)+f(x)g&#39;(x).</annotation></semantics></math></span>
+In words: differentiate the first function and retain the second, then
+retain the first function and differentiate the second, and add the two
+results.</p>
+<p><strong>Problem.</strong> Differentiate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">y=x^2e^x</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f(x)=x^2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">g(x)=e^x</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y= f(x) g(x)</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">f&#39;(x)=2x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">g&#39;(x)=e^x</annotation></semantics></math>.
+Hence,
+<span class="equation" id="equation-11" tabindex="0" role="group" aria-label="Displayed equation 11 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>g</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>y</mi><mi>′</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>e</mi><mi>x</mi></msup><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><msup><mi>e</mi><mi>x</mi></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\frac{d}{dx}[f(x)g(x)]&amp;=f&#39;(x)g(x)+f(x)g&#39;(x) \\
+y&#39;&amp;=(2x)e^x+x^2e^x\\
+&amp;=e^x(x^2+2x).
+\end{aligned}</annotation></semantics></math></span></p>
+<p><strong>Problem.</strong> Differentiate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo>ln</mo><mi>x</mi><mo>sin</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y=\ln x\sin x</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x&gt;0</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Differentiate one function at a time using
+the product rule.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>ln</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">f(x) = \ln x</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>sin</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">g(x) = \sin x</annotation></semantics></math>.
+Thus,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">f&#39;(x) = \frac{1}{x}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g&#39;(x) = \cos(x)</annotation></semantics></math>.
+Therefore,
+<span class="equation" id="equation-12" tabindex="0" role="group" aria-label="Displayed equation 12 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>′</mi><mo>=</mo><mfrac><mrow><mo>sin</mo><mi>x</mi></mrow><mi>x</mi></mfrac><mo>+</mo><mo>ln</mo><mi>x</mi><mo>cos</mo><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">y&#39;=\frac{\sin x}{x}+\ln x\cos x.</annotation></semantics></math></span></p>
+<h2 class="unnumbered" id="quotient-rule">5. Quotient rule</h2>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g(x)\ne0</annotation></semantics></math>,
+the derivative of a quotient is
+<span class="equation" id="equation-13" tabindex="0" role="group" aria-label="Displayed equation 13 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mfrac><mrow><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>g</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mrow><mo stretchy="true" form="prefix">[</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mn>2</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{d}{dx}\left[\frac{f(x)}{g(x)}\right]
+=\frac{f&#39;(x)g(x)-f(x)g&#39;(x)}{[g(x)]^2}.</annotation></semantics></math></span>
+Differentiate the numerator and multiply by the denominator, subtract
+the numerator multiplied by the derivative of the denominator, and
+divide by the square of the denominator.</p>
+<p>When I first learned the Quotient rule I remembered "fig minus gif".
+In this I would remember that the "i" looks like our notation of prime.
+Then I would write this as:
+<span class="equation" id="equation-14" tabindex="0" role="group" aria-label="Displayed equation 14 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mfrac><mrow><mi>f</mi><mi>′</mi><mi>g</mi><mo>−</mo><mi>g</mi><mi>′</mi><mi>f</mi></mrow><msup><mrow><mo stretchy="true" form="prefix">[</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mn>2</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{d}{dx}\left[\frac{f(x)}{g(x)}\right]=\frac{f&#39;g-g&#39;f}{[g(x)]^2}.</annotation></semantics></math></span></p>
+<p>Both formulas lead to the same derivative!</p>
+<p><strong>Problem.</strong> Differentiate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">y=\frac{x^2+1}{x-2}</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≠</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x\ne2</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> First, write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">y=\frac{f(x)}{g(x)}</annotation></semantics></math>.
+Then,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f(x) = x^2+1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>x</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">g(x) = x-2</annotation></semantics></math>.
+Then,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">f&#39;(x) = 2x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">g&#39;(x) = 1</annotation></semantics></math>.
+Now we apply the Quotient rule.
+<span class="equation" id="equation-15" tabindex="0" role="group" aria-label="Displayed equation 15 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">]</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mi>f</mi><mi>′</mi><mi>g</mi><mo>−</mo><mi>g</mi><mi>′</mi><mi>f</mi></mrow><msup><mrow><mo stretchy="true" form="prefix">[</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mn>2</mn></msup></mfrac></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>y</mi><mi>′</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mn>2</mn><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>1</mn></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\frac{d}{dx}\left[\frac{f(x)}{g(x)}\right]&amp;=\frac{f&#39;g-g&#39;f}{[g(x)]^2} \\
+y&#39;&amp;=\frac{2x(x-2)-(x^2+1)}{(x-2)^2}\\
+&amp;=\frac{x^2-4x-1}{(x-2)^2}
+\end{aligned}</annotation></semantics></math></span></p>
+<h2 class="unnumbered" id="chain-rule">6. Chain rule</h2>
+<p>A composite function has the form
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=f(g(x))</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+is the inner function and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+is the outer function. The chain rule is
+<span class="equation" id="equation-16" tabindex="0" role="group" aria-label="Displayed equation 16 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>g</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}=f&#39;(g(x))g&#39;(x).</annotation></semantics></math></span>
+In words: differentiate the outer function, leave the inner function as
+it is, and then multiply by the derivative of the inner function.
+Another way to write the Chain rule is to let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">u=g(x)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=f(u)</annotation></semantics></math>.
+Then,
+<span class="equation" id="equation-17" tabindex="0" role="group" aria-label="Displayed equation 17 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>u</mi></mrow></mfrac><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}=\frac{dy}{du}\frac{du}{dx}.</annotation></semantics></math></span>
+The important step is to identify the inner function before
+differentiating. If we only differentiate the outer function, then we
+are missing a factor of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g&#39;(x)</annotation></semantics></math>.</p>
+<h3 class="unnumbered"
+id="frequently-used-chain-rule-formulas">Frequently used chain rule
+formulas</h3>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">u=u(x)</annotation></semantics></math>
+be differentiable. On intervals where the expressions are defined and
+differentiable,
+<span class="equation" id="equation-18" tabindex="0" role="group" aria-label="Displayed equation 18 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><msup><mi>u</mi><mi>n</mi></msup></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>n</mi><msup><mi>u</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>u</mi><mi>′</mi><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><msup><mi>e</mi><mi>u</mi></msup></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msup><mi>e</mi><mi>u</mi></msup><mi>u</mi><mi>′</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>ln</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>u</mi><mo stretchy="true" form="postfix">|</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mi>u</mi><mi>′</mi></mrow><mi>u</mi></mfrac><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>sin</mo><mi>u</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo>cos</mo><mi>u</mi><mspace width="0.167em"></mspace><mi>u</mi><mi>′</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>cos</mo><mi>u</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>−</mi><mo>sin</mo><mi>u</mi><mspace width="0.167em"></mspace><mi>u</mi><mi>′</mi><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>arctan</mo><mi>u</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mi>u</mi><mi>′</mi></mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>u</mi><mn>2</mn></msup></mrow></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\frac{d}{dx}u^n&amp;=nu^{n-1}u&#39;, &amp;
+\frac{d}{dx}e^u&amp;=e^u u&#39;,\\
+\frac{d}{dx}\ln|u|&amp;=\frac{u&#39;}{u}, &amp;
+\frac{d}{dx}\sin u&amp;=\cos u\,u&#39;,\\
+\frac{d}{dx}\cos u&amp;=-\sin u\,u&#39;, &amp;
+\frac{d}{dx}\arctan u&amp;=\frac{u&#39;}{1+u^2}.
+\end{aligned}</annotation></semantics></math></span> In particular, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+are constants,
+<span class="equation" id="equation-19" tabindex="0" role="group" aria-label="Displayed equation 19 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><msup><mi>e</mi><mrow><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow></msup></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>a</mi><msup><mi>e</mi><mrow><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow></msup><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>a</mi><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>−</mi><mi>a</mi><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\frac{d}{dx}e^{ax+b}&amp;=ae^{ax+b},\\
+\frac{d}{dx}\sin(ax+b)&amp;=a\cos(ax+b),\\
+\frac{d}{dx}\cos(ax+b)&amp;=-a\sin(ax+b).
+\end{aligned}</annotation></semantics></math></span> These three identities are
+especially useful when verifying differential equation solutions.</p>
+<p><strong>Problem.</strong> Differentiate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">y=(3x^2-1)^4</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> First, identify the inner and outer
+functions. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">g(x)=3x^2-1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>u</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">f(u)=u^4</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=f(g(x))</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>6</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">g&#39;(x)=6x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4</mn><msup><mi>u</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">f&#39;(u)=4u^3</annotation></semantics></math>.
+Now we apply the Chain rule:
+<span class="equation" id="equation-20" tabindex="0" role="group" aria-label="Displayed equation 20 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>g</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>4</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>24</mn><mi>x</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\frac{dy}{dx}&amp;=f&#39;(g(x))g&#39;(x)\\
+&amp;=4(3x^2-1)^3(6x)\\
+&amp;=24x(3x^2-1)^3.
+\end{aligned}</annotation></semantics></math></span></p>
+<p><strong>Problem.</strong> Differentiate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mo>+</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=e^{-2x^2}+\ln(1+x^2)</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> We can differentiate each term separately.
+For the exponential, take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>−</mi><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">u=-2x^2</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>′</mi><mo>=</mo><mi>−</mi><mn>4</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">u&#39;=-4x</annotation></semantics></math>.
+For the logarithm, take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">v=1+x^2</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>′</mi><mo>=</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">v&#39;=2x</annotation></semantics></math>.
+Thus,
+<span class="equation" id="equation-21" tabindex="0" role="group" aria-label="Displayed equation 21 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>y</mi><mi>′</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><msup><mi>e</mi><mi>u</mi></msup><mo>+</mo><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>ln</mo><mi>v</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msup><mi>e</mi><mi>u</mi></msup><mi>u</mi><mi>′</mi><mo>+</mo><mfrac><mrow><mi>v</mi><mi>′</mi></mrow><mi>v</mi></mfrac></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>−</mi><mn>4</mn><mi>x</mi><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mo>+</mo><mfrac><mrow><mn>2</mn><mi>x</mi></mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+y&#39;&amp;=\frac{d}{dx}e^u+\frac{d}{dx}\ln v\\
+&amp;=e^u u&#39;+\frac{v&#39;}{v}\\
+&amp;=-4xe^{-2x^2}+\frac{2x}{1+x^2}.
+\end{aligned}</annotation></semantics></math></span></p>
+<p><strong>Problem.</strong> Differentiate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=\sin((1+x^2)^3)</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> In this problem we have to apply the Chain
+rule more than once. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">u=1+x^2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msup><mi>u</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">v=u^3</annotation></semantics></math>,
+so that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo>sin</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">y=\sin v</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>′</mi><mo>=</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">u&#39;=2x</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>′</mi><mo>=</mo><mn>3</mn><msup><mi>u</mi><mn>2</mn></msup><mi>u</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">v&#39;=3u^2u&#39;</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>′</mi><mo>=</mo><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>v</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">y&#39;=\cos(v)v&#39;</annotation></semantics></math>.
+Substituting each expression gives
+<span class="equation" id="equation-22" tabindex="0" role="group" aria-label="Displayed equation 22 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>y</mi><mi>′</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mn>3</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>⋅</mo><mn>2</mn><mi>x</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>6</mn><mi>x</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+y&#39;&amp;=\cos((1+x^2)^3)\cdot3(1+x^2)^2\cdot2x\\
+&amp;=6x(1+x^2)^2\cos((1+x^2)^3).
+\end{aligned}</annotation></semantics></math></span></p>
+<h2 class="unnumbered" id="combining-differentiation-rules">7. Combining
+differentiation rules</h2>
+<p>Many functions require more than one rule. Identify the outermost
+operation first, then differentiate each component using the appropriate
+rule.</p>
+<p><strong>Problem.</strong> Differentiate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=e^{-2t}\cos(3t)</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> First, write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=f(t)g(t)</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">f(t)=e^{-2t}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(t)=\cos(3t)</annotation></semantics></math>.
+Using the Chain rule,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mn>2</mn><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">f&#39;(t)=-2e^{-2t}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mn>3</mn><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g&#39;(t)=-3\sin(3t)</annotation></semantics></math>.
+Now we apply the Product rule:
+<span class="equation" id="equation-23" tabindex="0" role="group" aria-label="Displayed equation 23 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>y</mi><mi>′</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>2</mn><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>3</mn><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>2</mn><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>3</mn><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+y&#39;&amp;=(-2e^{-2t})\cos(3t)+e^{-2t}(-3\sin(3t))\\
+&amp;=e^{-2t}[-2\cos(3t)-3\sin(3t)].
+\end{aligned}</annotation></semantics></math></span></p>
+<p><strong>Problem.</strong> Differentiate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mfrac><mrow><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">y=\frac{\sin(2x)}{1+x^2}</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">y=\frac{f(x)}{g(x)}</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x)=\sin(2x)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">g(x)=1+x^2</annotation></semantics></math>.
+Using the Chain rule,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f&#39;(x)=2\cos(2x)</annotation></semantics></math>,
+and using the Power rule,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">g&#39;(x)=2x</annotation></semantics></math>.
+Hence,
+<span class="equation" id="equation-24" tabindex="0" role="group" aria-label="Displayed equation 24 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>y</mi><mi>′</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mi>f</mi><mi>′</mi><mi>g</mi><mo>−</mo><mi>g</mi><mi>′</mi><mi>f</mi></mrow><msup><mi>g</mi><mn>2</mn></msup></mfrac></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mn>2</mn><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>2</mn><mi>x</mi><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+y&#39;&amp;=\frac{f&#39;g-g&#39;f}{g^2}\\
+&amp;=\frac{2\cos(2x)(1+x^2)-2x\sin(2x)}{(1+x^2)^2}.
+\end{aligned}</annotation></semantics></math></span> Notice that we first had
+to differentiate the numerator and denominator separately before
+applying the Quotient rule.</p>
+<h2 class="unnumbered" id="higher-order-derivatives">8. Higher-order
+derivatives</h2>
+<p>The second derivative is the derivative of the first derivative. In
+general,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">y^{(n)}</annotation></semantics></math>
+denotes the result of differentiating
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+a total of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+times:
+<span class="equation" id="equation-25" tabindex="0" role="group" aria-label="Displayed equation 25 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>″</mi><mo>=</mo><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>y</mi></mrow><mrow><mi>d</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>y</mi><mi>‴</mi><mo>=</mo><mfrac><mrow><msup><mi>d</mi><mn>3</mn></msup><mi>y</mi></mrow><mrow><mi>d</mi><msup><mi>x</mi><mn>3</mn></msup></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mfrac><mrow><msup><mi>d</mi><mi>n</mi></msup><mi>y</mi></mrow><mrow><mi>d</mi><msup><mi>x</mi><mi>n</mi></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">y&#39;&#39;=\frac{d^2y}{dx^2},\qquad y&#39;&#39;&#39;=\frac{d^3y}{dx^3},\qquad y^{(n)}=\frac{d^ny}{dx^n}.</annotation></semantics></math></span>
+The notation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">y^{(n)}</annotation></semantics></math>
+is not the same as the power
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>y</mi><mi>n</mi></msup><annotation encoding="application/x-tex">y^n</annotation></semantics></math>.
+In Math 3304, we will use the first and second derivatives frequently
+when solving differential equations. Once we know the first derivative,
+we apply the same differentiation rules to find the second
+derivative.</p>
+<p><strong>Problem.</strong> Given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn><msup><mi>t</mi><mn>4</mn></msup><mo>−</mo><mn>3</mn><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">y=2t^4-3t^2+t</annotation></semantics></math>,
+find the first three derivatives.</p>
+<p><strong>Solution.</strong> Differentiate one time at each step:
+<span class="equation" id="equation-26" tabindex="0" role="group" aria-label="Displayed equation 26 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>y</mi><mi>′</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>8</mn><msup><mi>t</mi><mn>3</mn></msup><mo>−</mo><mn>6</mn><mi>t</mi><mo>+</mo><mn>1</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>y</mi><mi>″</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>24</mn><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>6</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>y</mi><mi>‴</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>48</mn><mi>t</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+y&#39;&amp;=8t^3-6t+1,\\
+y&#39;&#39;&amp;=24t^2-6,\\
+y&#39;&#39;&#39;&amp;=48t.
+\end{aligned}</annotation></semantics></math></span></p>
+<p><strong>Problem.</strong> Given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>C</mi><msup><mi>e</mi><mrow><mi>r</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">y=Ce^{rt}</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+are constants, determine
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">y&#39;</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>″</mi></mrow><annotation encoding="application/x-tex">y&#39;&#39;</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+is a constant, we only need to differentiate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>r</mi><mi>t</mi></mrow></msup><annotation encoding="application/x-tex">e^{rt}</annotation></semantics></math>.
+Using the Chain rule once gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>′</mi><mo>=</mo><mi>C</mi><mi>r</mi><msup><mi>e</mi><mrow><mi>r</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">y&#39;=Cre^{rt}</annotation></semantics></math>.
+Applying the Chain rule again, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">Cr</annotation></semantics></math>
+also constant, gives
+<span class="equation" id="equation-27" tabindex="0" role="group" aria-label="Displayed equation 27 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>′</mi><mo>=</mo><mi>r</mi><mi>C</mi><msup><mi>e</mi><mrow><mi>r</mi><mi>t</mi></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>y</mi><mi>″</mi><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup><mi>C</mi><msup><mi>e</mi><mrow><mi>r</mi><mi>t</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">y&#39;=rCe^{rt},\qquad y&#39;&#39;=r^2Ce^{rt}.</annotation></semantics></math></span>
+More generally,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><msup><mi>r</mi><mi>n</mi></msup><mi>C</mi><msup><mi>e</mi><mrow><mi>r</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">y^{(n)}=r^nCe^{rt}</annotation></semantics></math>
+for positive integers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.
+This is why exponential trial solutions are useful for linear
+differential equations with constant coefficients.</p>
+<p><strong>Problem.</strong> Given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=e^{-2t}\cos(3t)</annotation></semantics></math>,
+calculate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>″</mi></mrow><annotation encoding="application/x-tex">y&#39;&#39;</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Using the Product and Chain rules, as in
+Section 7, we have
+<span class="equation" id="equation-28" tabindex="0" role="group" aria-label="Displayed equation 28 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>′</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>2</mn><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>3</mn><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">y&#39;=e^{-2t}[-2\cos(3t)-3\sin(3t)].</annotation></semantics></math></span>
+Differentiate again using the product rule:
+<span class="equation" id="equation-29" tabindex="0" role="group" aria-label="Displayed equation 29 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>y</mi><mi>″</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>−</mi><mn>2</mn><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>2</mn><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>3</mn><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mspace width="1.0em"></mspace><mo>+</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><mrow><mo stretchy="true" form="prefix">[</mo><mn>6</mn><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>9</mn><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>5</mn><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>12</mn><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+y&#39;&#39;&amp;=-2e^{-2t}[-2\cos(3t)-3\sin(3t)]\\
+&amp;\quad+e^{-2t}[6\sin(3t)-9\cos(3t)]\\
+&amp;=e^{-2t}[-5\cos(3t)+12\sin(3t)].
+\end{aligned}</annotation></semantics></math></span></p>
+<h2 class="unnumbered" id="implicit-differentiation">9. Implicit
+differentiation</h2>
+<p>Sometimes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+are related by an equation rather than an explicit formula
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=f(x)</annotation></semantics></math>.
+In this case, we treat
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+as a differentiable function of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.</p>
+<p>There are two methods we can use to find
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><annotation encoding="application/x-tex">\frac{dy}{dx}</annotation></semantics></math>.</p>
+<h3 class="unnumbered" id="method-1-direct-differentiation">Method 1:
+Direct differentiation</h3>
+<p>We differentiate both sides of the equation with respect to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.
+Remember that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+is a function of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+so we must apply the Chain rule when differentiating terms involving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>.</p>
+<p><strong>Problem.</strong> Find
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><annotation encoding="application/x-tex">\frac{dy}{dx}</annotation></semantics></math>
+if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mi>y</mi><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">x^2+xy+y^2=7</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> For the term
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">xy</annotation></semantics></math>,
+we use the Product rule, and for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>y</mi><mn>2</mn></msup><annotation encoding="application/x-tex">y^2</annotation></semantics></math>,
+we use the Chain rule:
+<span class="equation" id="equation-30" tabindex="0" role="group" aria-label="Displayed equation 30 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>y</mi><mo>+</mo><mi>x</mi><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>2</mn><mi>y</mi><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\frac{d}{dx}(xy)&amp;=y+x\frac{dy}{dx},\\
+\frac{d}{dx}(y^2)&amp;=2y\frac{dy}{dx}.
+\end{aligned}</annotation></semantics></math></span> Differentiating both sides
+of the original equation gives
+<span class="equation" id="equation-31" tabindex="0" role="group" aria-label="Displayed equation 31 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>+</mo><mi>x</mi><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>+</mo><mn>2</mn><mi>y</mi><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>0</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>−</mi><mn>2</mn><mi>x</mi><mo>−</mo><mi>y</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+2x+y+x\frac{dy}{dx}+2y\frac{dy}{dx}&amp;=0,\\
+(x+2y)\frac{dy}{dx}&amp;=-2x-y.
+\end{aligned}</annotation></semantics></math></span> Therefore, provided that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x+2y\ne0</annotation></semantics></math>,
+we obtain
+<span class="equation" id="equation-32" tabindex="0" role="group" aria-label="Displayed equation 32 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mi>−</mi><mfrac><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi></mrow><mrow><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}=-\frac{2x+y}{x+2y}.</annotation></semantics></math></span></p>
+<h3 class="unnumbered" id="method-2-partial-differentiation">Method 2:
+Partial differentiation</h3>
+<p>Some of you may remember the following method from Calculus III.
+First, we rearrange our equation so that it is of the form
+<span class="equation" id="equation-33" tabindex="0" role="group" aria-label="Displayed equation 33 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">G(x,y)=0.</annotation></semantics></math></span></p>
+<p>Assuming that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+is continuously differentiable and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>y</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">G_y(x,y)\ne0</annotation></semantics></math>,
+we can use the formula
+<span class="equation" id="equation-34" tabindex="0" role="group" aria-label="Displayed equation 34 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mi>−</mi><mfrac><mrow><msub><mi>G</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><msub><mi>G</mi><mi>y</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}
+=-\frac{G_x(x,y)}{G_y(x,y)}.</annotation></semantics></math></span></p>
+<p>Why does this formula work? Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+is a function of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+we can apply the multivariable Chain rule:
+<span class="equation" id="equation-35" tabindex="0" role="group" aria-label="Displayed equation 35 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>0</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>G</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>G</mi><mi>y</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>0</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\frac{d}{dx}G(x,y(x))&amp;=0,\\
+G_x(x,y)+G_y(x,y)\frac{dy}{dx}&amp;=0.
+\end{aligned}</annotation></semantics></math></span> Rearranging gives
+<span class="equation" id="equation-36" tabindex="0" role="group" aria-label="Displayed equation 36 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mi>−</mi><mfrac><mrow><msub><mi>G</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><msub><mi>G</mi><mi>y</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}=-\frac{G_x(x,y)}{G_y(x,y)}.</annotation></semantics></math></span></p>
+<p>When calculating
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>x</mi></msub><annotation encoding="application/x-tex">G_x</annotation></semantics></math>,
+we treat
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+as a constant. Similarly, when calculating
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>y</mi></msub><annotation encoding="application/x-tex">G_y</annotation></semantics></math>,
+we treat
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+as a constant.</p>
+<p><strong>Problem.</strong> Using partial differentiation, find
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><annotation encoding="application/x-tex">\frac{dy}{dx}</annotation></semantics></math>
+if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mi>y</mi><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">x^2+xy+y^2=7</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> First, rearrange the equation so that all
+terms are on the left-hand side:
+<span class="equation" id="equation-37" tabindex="0" role="group" aria-label="Displayed equation 37 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mi>y</mi><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><mn>7</mn><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">x^2+xy+y^2-7=0.</annotation></semantics></math></span>
+Let
+<span class="equation" id="equation-38" tabindex="0" role="group" aria-label="Displayed equation 38 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mi>y</mi><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><mn>7</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">G(x,y)=x^2+xy+y^2-7.</annotation></semantics></math></span>
+We now calculate the partial derivatives with respect to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>,
+respectively:
+<span class="equation" id="equation-39" tabindex="0" role="group" aria-label="Displayed equation 39 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>G</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>G</mi><mi>y</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+G_x(x,y)&amp;=2x+y,\\
+G_y(x,y)&amp;=x+2y.
+\end{aligned}</annotation></semantics></math></span> Substituting these into
+our formula, we obtain
+<span class="equation" id="equation-40" tabindex="0" role="group" aria-label="Displayed equation 40 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>−</mi><mfrac><mrow><msub><mi>G</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><msub><mi>G</mi><mi>y</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>−</mi><mfrac><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi></mrow><mrow><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi></mrow></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\frac{dy}{dx}
+&amp;=-\frac{G_x(x,y)}{G_y(x,y)}\\
+&amp;=-\frac{2x+y}{x+2y}.
+\end{aligned}</annotation></semantics></math></span> Hence, provided that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x+2y\ne0</annotation></semantics></math>,
+<span class="equation" id="equation-41" tabindex="0" role="group" aria-label="Displayed equation 41 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mi>−</mi><mfrac><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi></mrow><mrow><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}=-\frac{2x+y}{x+2y}.</annotation></semantics></math></span></p>
+<p>Notice that both methods give exactly the same result. You can use
+either method in Math 3304. However, the second method can often be
+quicker, particularly when the implicit equation contains several terms
+involving both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>.</p>
+<h2 class="unnumbered" id="applications-to-differential-equations">10.
+Applications to differential equations</h2>
+<p>To verify a proposed solution, compute the derivatives required by
+the equation, substitute the function and its derivatives into the
+equation, and simplify. For an initial value problem, verify the initial
+conditions as well.</p>
+<p><strong>Problem.</strong> Verify that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>3</mn><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">y=3e^{-2t}</annotation></semantics></math>
+solves
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>′</mi><mo>+</mo><mn>2</mn><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y&#39;+2y=0</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">y(0)=3</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Differentiate and substitute:
+<span class="equation" id="equation-42" tabindex="0" role="group" aria-label="Displayed equation 42 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>y</mi><mi>′</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>−</mi><mn>6</mn><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>y</mi><mi>′</mi><mo>+</mo><mn>2</mn><mi>y</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>−</mi><mn>6</mn><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><mo>+</mo><mn>6</mn><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><mo>=</mo><mn>0</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+y&#39;&amp;=-6e^{-2t},\\
+y&#39;+2y&amp;=-6e^{-2t}+6e^{-2t}=0.
+\end{aligned}</annotation></semantics></math></span> Also,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>3</mn><msup><mi>e</mi><mn>0</mn></msup><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">y(0)=3e^0=3</annotation></semantics></math>.
+Both the differential equation and the initial condition are
+satisfied.</p>
+<p><strong>Problem.</strong> Verify that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=e^{-2t}\cos(3t)</annotation></semantics></math>
+solves
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>″</mi><mo>+</mo><mn>4</mn><mi>y</mi><mi>′</mi><mo>+</mo><mn>13</mn><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y&#39;&#39;+4y&#39;+13y=0</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> First, recall the derivatives we obtained
+in Sections 7 and 8:
+<span class="equation" id="equation-43" tabindex="0" role="group" aria-label="Displayed equation 43 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>y</mi><mi>′</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>2</mn><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>3</mn><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>y</mi><mi>″</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>5</mn><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>12</mn><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+y&#39;&amp;=e^{-2t}[-2\cos(3t)-3\sin(3t)],\\
+y&#39;&#39;&amp;=e^{-2t}[-5\cos(3t)+12\sin(3t)].
+\end{aligned}</annotation></semantics></math></span> We now substitute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">y&#39;</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>″</mi></mrow><annotation encoding="application/x-tex">y&#39;&#39;</annotation></semantics></math>
+into the left-hand side of the differential equation:
+<span class="equation" id="equation-44" tabindex="0" role="group" aria-label="Displayed equation 44 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>y</mi><mi>″</mi><mo>+</mo><mn>4</mn><mi>y</mi><mi>′</mi><mo>+</mo><mn>13</mn><mi>y</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>5</mn><mo>−</mo><mn>8</mn><mo>+</mo><mn>13</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mspace width="2.0em"></mspace><mspace width="2.0em"></mspace><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>12</mn><mo>−</mo><mn>12</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">]</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>0</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+y&#39;&#39;+4y&#39;+13y
+&amp;=e^{-2t}\big[(-5-8+13)\cos(3t)\\
+&amp;\qquad\qquad+(12-12)\sin(3t)\big]\\
+&amp;=0.
+\end{aligned}</annotation></semantics></math></span> The proposed function
+therefore satisfies the differential equation for every real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.</p>
+</main>
+</div>
+</body>
+</html>
