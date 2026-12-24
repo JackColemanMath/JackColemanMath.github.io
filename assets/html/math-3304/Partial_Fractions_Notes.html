@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Jack Coleman">
+  <meta name="description" content="Math 3304 supplementary partial fractions notes and worked examples.">
+  <title>Partial Fraction Decomposition | Math 3304</title>
+  <style> 
+    :root { color-scheme: light; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.65; color: #202124; background: #ffffff; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-size: 1rem; }
+    .page { max-width: 53rem; margin-inline: auto; padding: 2rem clamp(1rem, 4vw, 2.5rem) 3rem; overflow-wrap: break-word; }
+    .skip-link { position: absolute; top: 0.5rem; left: 0.5rem; padding: 0.6rem 1rem; background: #ffffff; border: 2px solid currentColor; transform: translateY(-200%); z-index: 10; }
+    .skip-link:focus { transform: none; }
+    a { color: #174d8e; text-decoration: underline; text-underline-offset: 0.18em; }
+    a:visited { color: #553584; }
+    a:focus-visible, [tabindex]:focus-visible { outline: 3px solid #8d4900; outline-offset: 3px; }
+    h1, h2, h3 { line-height: 1.25; color: #202124; }
+    h1 { font-size: clamp(1.75rem, 5vw, 2.4rem); margin: 0 0 0.65rem; }
+    h2 { font-size: 1.5rem; margin: 2.3rem 0 0.65rem; scroll-margin-top: 1rem; }
+    h3 { font-size: 1.18rem; margin: 1.6rem 0 0.55rem; scroll-margin-top: 1rem; }
+    p { margin: 0.85rem 0; }
+    .document-header { border-bottom: 1px solid #9ca3af; padding-bottom: 1.1rem; margin-bottom: 1.25rem; }
+    .course, .subtitle { font-size: 1.05rem; margin: 0.3rem 0; }
+    .author { margin: 1rem 0 0; }
+    .supplementary { border-left: 4px solid #4b5563; background: #f3f4f6; padding: 0.8rem 1rem; }
+    nav { border: 1px solid #9ca3af; border-radius: 0.3rem; padding: 0.9rem 1.25rem; margin-block: 1.5rem 2rem; background: #f7f8fa; }
+    nav h2 { margin: 0 0 0.5rem; font-size: 1.25rem; }
+    ul, ol { padding-inline-start: 1.5rem; }
+    nav ul { margin: 0.35rem 0; }
+    nav li { margin: 0.2rem 0; }
+    nav a { display: inline; }
+    .equation { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0.2rem; margin: 0.5rem 0; }
+    math { font-size: 1.08em; overflow-wrap: normal; }
+    .equation > math { display: block; width: max-content; margin-inline: auto; }
+    annotation { display: none; }
+    @media (max-width: 480px) {
+      .page { padding-block-start: 1.25rem; }
+      nav { padding-inline: 0.85rem; }
+    }
+    @media print {
+      .page { max-width: none; padding: 0; }
+      .skip-link, nav { display: none; }
+      body { font-size: 11pt; color: #000; }
+      h2, h3 { break-after: avoid; }
+      p { orphans: 3; widows: 3; }
+      .equation { break-inside: avoid; overflow: visible; }
+      .supplementary { background: transparent; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="page">
+
+<header class="document-header">
+  <h1>Partial Fraction Decomposition</h1>
+  <p class="course">Math 3304: Elementary Differential Equations</p>
+  <p class="subtitle">Partial Fractions Recap</p>
+  <p class="author">Jack Coleman<br>Missouri University of Science and Technology</p>
+</header>
+
+<p class="supplementary"><strong>Supplementary material.</strong> All material in these notes
+has been independently prepared and is supplementary to the course
+material provided on Canvas. These notes are intended to support, not
+replace, the official course materials.</p>
+<nav aria-labelledby="contents-heading">
+<h2 id="contents-heading">Contents</h2>
+<ul>
+<li><a href="#learning-objectives" id="toc-learning-objectives">Learning
+objectives</a></li>
+<li><a href="#rational-functions-and-the-purpose-of-partial-fractions"
+id="toc-rational-functions-and-the-purpose-of-partial-fractions">1.
+Rational functions and the purpose of partial fractions</a></li>
+<li><a
+href="#factoring-the-denominator-and-constructing-the-decomposition"
+id="toc-factoring-the-denominator-and-constructing-the-decomposition">2.
+Factoring the denominator and constructing the decomposition</a>
+<ul>
+<li><a href="#case-1-distinct-linear-factors"
+id="toc-case-1-distinct-linear-factors">Case 1: Distinct linear
+factors</a></li>
+<li><a href="#case-2-repeated-linear-factors"
+id="toc-case-2-repeated-linear-factors">Case 2: Repeated linear
+factors</a></li>
+<li><a href="#case-3-distinct-irreducible-quadratic-factors"
+id="toc-case-3-distinct-irreducible-quadratic-factors">Case 3: Distinct
+irreducible quadratic factors</a></li>
+<li><a href="#case-4-repeated-irreducible-quadratic-factors"
+id="toc-case-4-repeated-irreducible-quadratic-factors">Case 4: Repeated
+irreducible quadratic factors</a></li>
+</ul></li>
+<li><a href="#general-procedure" id="toc-general-procedure">3. General
+procedure</a></li>
+<li><a href="#distinct-linear-factors"
+id="toc-distinct-linear-factors">4. Distinct linear factors</a></li>
+<li><a href="#repeated-linear-factors"
+id="toc-repeated-linear-factors">5. Repeated linear factors</a></li>
+<li><a href="#irreducible-quadratic-factors"
+id="toc-irreducible-quadratic-factors">6. Irreducible quadratic
+factors</a></li>
+<li><a href="#repeated-irreducible-quadratic-factors"
+id="toc-repeated-irreducible-quadratic-factors">7. Repeated irreducible
+quadratic factors</a></li>
+<li><a href="#improper-rational-functions-and-polynomial-division"
+id="toc-improper-rational-functions-and-polynomial-division">8. Improper
+rational functions and polynomial division</a></li>
+<li><a href="#using-partial-fractions-to-integrate"
+id="toc-using-partial-fractions-to-integrate">9. Using partial fractions
+to integrate</a>
+<ul>
+<li><a href="#linear-denominator-formulas"
+id="toc-linear-denominator-formulas">Linear denominator
+formulas</a></li>
+<li><a
+href="#integrating-a-linear-numerator-over-an-irreducible-quadratic"
+id="toc-integrating-a-linear-numerator-over-an-irreducible-quadratic">Integrating
+a linear numerator over an irreducible quadratic</a></li>
+</ul></li>
+<li><a href="#application-to-separable-differential-equations"
+id="toc-application-to-separable-differential-equations">10. Application
+to separable differential equations</a></li>
+<li><a href="#application-to-inverse-laplace-transforms"
+id="toc-application-to-inverse-laplace-transforms">11. Application to
+inverse Laplace transforms</a></li>
+</ul>
+</nav>
+<main id="main-content" tabindex="-1">
+<h2 class="unnumbered" id="learning-objectives">Learning objectives</h2>
+<p>By the end of these notes, you should be able to:</p>
+<ul>
+<li><p>Distinguish between proper and improper rational functions and
+perform polynomial division when necessary.</p></li>
+<li><p>Construct the correct partial fraction form for distinct linear
+factors, repeated linear factors and irreducible quadratic
+factors.</p></li>
+<li><p>Determine unknown coefficients by substitution and by comparing
+coefficients of powers.</p></li>
+<li><p>Integrate rational functions using partial fraction
+decomposition.</p></li>
+<li><p>Apply the method to separable differential equations and inverse
+Laplace transforms.</p></li>
+</ul>
+<h2 class="unnumbered"
+id="rational-functions-and-the-purpose-of-partial-fractions">1. Rational
+functions and the purpose of partial fractions</h2>
+<p>A rational function is a quotient of polynomials:
+<span class="equation" id="equation-1" tabindex="0" role="group" aria-label="Displayed equation 1 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≠</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">R(x)=\frac{P(x)}{Q(x)},\qquad Q(x)\ne0.</annotation></semantics></math></span>
+The function is <strong>proper</strong> if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>deg</mo><mi>P</mi><mo>&lt;</mo><mo>deg</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">\deg P&lt;\deg Q</annotation></semantics></math>,
+and <strong>improper</strong> if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>deg</mo><mi>P</mi><mo>≥</mo><mo>deg</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">\deg P\ge\deg Q</annotation></semantics></math>
+(assuming
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+is not the zero polynomial). Partial fraction decomposition expresses a
+proper rational function as a sum of simpler rational functions. The
+decomposition is an algebraic identity wherever the original expression
+is defined.</p>
+<p>For example,
+<span class="equation" id="equation-2" tabindex="0" role="group" aria-label="Displayed equation 2 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>5</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mn>2</mn><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mfrac><mn>3</mn><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{5x+1}{(x-1)(x+2)}=\frac{2}{x-1}+\frac{3}{x+2}.</annotation></semantics></math></span>
+To see why this works, start with the right-hand side and find a common
+denominator:
+<span class="equation" id="equation-3" tabindex="0" role="group" aria-label="Displayed equation 3 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mn>2</mn><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mfrac><mn>3</mn><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mfrac></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>3</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mn>5</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\frac{2}{x-1}+\frac{3}{x+2}
+&amp;=\frac{2(x+2)+3(x-1)}{(x-1)(x+2)}\\
+&amp;=\frac{5x+1}{(x-1)(x+2)}.
+\end{aligned}</annotation></semantics></math></span> Partial fraction
+decomposition is the reverse of this process. In Math 3304, we will use
+this when integrating rational functions (for example, when solving
+separable differential equations) and when finding inverse Laplace
+transforms. It is important to remember that the decomposition itself is
+algebra; we have not integrated anything yet.</p>
+<h2 class="unnumbered"
+id="factoring-the-denominator-and-constructing-the-decomposition">2.
+Factoring the denominator and constructing the decomposition</h2>
+<p>Before solving for coefficients, factor the denominator completely
+over the real numbers. Real polynomials can be written as products of
+linear factors and irreducible quadratic factors, possibly with
+repetitions. A real quadratic
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">ax^2+bx+c</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a\ne0</annotation></semantics></math>
+is irreducible over the reals when its discriminant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">b^2-4ac</annotation></semantics></math>
+is negative.</p>
+<p>The form of the decomposition depends on the factors in the
+denominator. The first question we should ask ourselves is: what type of
+factors do we have? Once we know this, we can write down the form of the
+partial fractions before finding any of the unknown constants.</p>
+<h3 class="unnumbered" id="case-1-distinct-linear-factors">Case 1:
+Distinct linear factors</h3>
+<p>A linear factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">x-a</annotation></semantics></math>
+that occurs once contributes a single term:
+<span class="equation" id="equation-4" tabindex="0" role="group" aria-label="Displayed equation 4 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>A</mi><mrow><mi>x</mi><mo>−</mo><mi>a</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{A}{x-a}.</annotation></semantics></math></span>
+For example,
+<span class="equation" id="equation-5" tabindex="0" role="group" aria-label="Displayed equation 5 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mi>A</mi><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mfrac><mi>B</mi><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mfrac><mo>+</mo><mfrac><mi>C</mi><mrow><mi>x</mi><mo>−</mo><mn>4</mn></mrow></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">\frac{P(x)}{(x-1)(x+2)(x-4)}=\frac{A}{x-1}+\frac{B}{x+2}+\frac{C}{x-4},</annotation></semantics></math></span>
+provided that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>deg</mo><mi>P</mi><mo>&lt;</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\deg P&lt;3</annotation></semantics></math>.</p>
+<h3 class="unnumbered" id="case-2-repeated-linear-factors">Case 2:
+Repeated linear factors</h3>
+<p>A factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>m</mi></msup><annotation encoding="application/x-tex">(x-a)^m</annotation></semantics></math>
+contributes one term for each power from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>:
+<span class="equation" id="equation-6" tabindex="0" role="group" aria-label="Displayed equation 6 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>A</mi><mn>1</mn></msub><mrow><mi>x</mi><mo>−</mo><mi>a</mi></mrow></mfrac><mo>+</mo><mfrac><msub><mi>A</mi><mn>2</mn></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mo>+</mo><mi>⋯</mi><mo>+</mo><mfrac><msub><mi>A</mi><mi>m</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>m</mi></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{A_1}{x-a}+\frac{A_2}{(x-a)^2}+\cdots+\frac{A_m}{(x-a)^m}.</annotation></semantics></math></span>
+For example, a proper rational function with denominator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(x-1)^3(x+2)</annotation></semantics></math>
+has the form
+<span class="equation" id="equation-7" tabindex="0" role="group" aria-label="Displayed equation 7 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>A</mi><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mfrac><mi>B</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mo>+</mo><mfrac><mi>C</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup></mfrac><mo>+</mo><mfrac><mi>D</mi><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{A}{x-1}+\frac{B}{(x-1)^2}+\frac{C}{(x-1)^3}+\frac{D}{x+2}.</annotation></semantics></math></span>
+Even if some coefficients turn out to be zero, include every power in
+the initial decomposition.</p>
+<h3 class="unnumbered"
+id="case-3-distinct-irreducible-quadratic-factors">Case 3: Distinct
+irreducible quadratic factors</h3>
+<p>An irreducible quadratic factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">q(x)=ax^2+bx+c</annotation></semantics></math>
+contributes a fraction whose numerator has degree at most one:
+<span class="equation" id="equation-8" tabindex="0" role="group" aria-label="Displayed equation 8 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>A</mi><mi>x</mi><mo>+</mo><mi>B</mi></mrow><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{Ax+B}{q(x)}.</annotation></semantics></math></span>
+For example, a proper rational function with denominator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(x-1)(x^2+4)</annotation></semantics></math>
+has the form
+<span class="equation" id="equation-9" tabindex="0" role="group" aria-label="Displayed equation 9 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>A</mi><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>B</mi><mi>x</mi><mo>+</mo><mi>C</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{A}{x-1}+\frac{Bx+C}{x^2+4}.</annotation></semantics></math></span>
+The numerator above a quadratic must be allowed to contain both a linear
+term and a constant term.</p>
+<h3 class="unnumbered"
+id="case-4-repeated-irreducible-quadratic-factors">Case 4: Repeated
+irreducible quadratic factors</h3>
+<p>A factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">q(x)^m</annotation></semantics></math>
+contributes a linear numerator over every power of the quadratic:
+<span class="equation" id="equation-10" tabindex="0" role="group" aria-label="Displayed equation 10 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><msub><mi>A</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><msub><mi>B</mi><mn>1</mn></msub></mrow><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>+</mo><mfrac><mrow><msub><mi>A</mi><mn>2</mn></msub><mi>x</mi><mo>+</mo><msub><mi>B</mi><mn>2</mn></msub></mrow><mrow><mi>q</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mi>⋯</mi><mo>+</mo><mfrac><mrow><msub><mi>A</mi><mi>m</mi></msub><mi>x</mi><mo>+</mo><msub><mi>B</mi><mi>m</mi></msub></mrow><mrow><mi>q</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>m</mi></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{A_1x+B_1}{q(x)}+\frac{A_2x+B_2}{q(x)^2}+\cdots+\frac{A_mx+B_m}{q(x)^m}.</annotation></semantics></math></span>
+For example, a proper rational function with denominator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(x^2+1)^2(x+2)</annotation></semantics></math>
+has the form
+<span class="equation" id="equation-11" tabindex="0" role="group" aria-label="Displayed equation 11 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>A</mi><mi>x</mi><mo>+</mo><mi>B</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>C</mi><mi>x</mi><mo>+</mo><mi>D</mi></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mo>+</mo><mfrac><mi>E</mi><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{Ax+B}{x^2+1}+\frac{Cx+D}{(x^2+1)^2}+\frac{E}{x+2}.</annotation></semantics></math></span></p>
+<h2 class="unnumbered" id="general-procedure">3. General procedure</h2>
+<ol>
+<li><p>Check whether the rational function is proper. If not, use
+polynomial division first.</p></li>
+<li><p>Factor the denominator completely over the real numbers.</p></li>
+<li><p>Write the correct partial fraction form using all factor types
+and powers.</p></li>
+<li><p>Multiply both sides by the original denominator to obtain a
+polynomial identity.</p></li>
+<li><p>Find the unknown coefficients using convenient values of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+comparison of coefficients, or a combination of both methods.</p></li>
+<li><p>Substitute the coefficients into the decomposition and verify by
+recombining the fractions.</p></li>
+</ol>
+<p>Although the original fractions are undefined at roots of the
+denominator, the cleared polynomial identity holds for every real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.
+This is why we may substitute these roots after clearing
+denominators.</p>
+<h2 class="unnumbered" id="distinct-linear-factors">4. Distinct linear
+factors</h2>
+<p><strong>Problem.</strong> Decompose
+<span class="equation" id="equation-12" tabindex="0" role="group" aria-label="Displayed equation 12 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>5</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{5x+1}{(x-1)(x+2)}.</annotation></semantics></math></span>
+<strong>Solution.</strong> The denominator has two distinct linear
+factors, so write
+<span class="equation" id="equation-13" tabindex="0" role="group" aria-label="Displayed equation 13 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>5</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mi>A</mi><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mfrac><mi>B</mi><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{5x+1}{(x-1)(x+2)}=\frac{A}{x-1}+\frac{B}{x+2}.</annotation></semantics></math></span>
+Multiply by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(x-1)(x+2)</annotation></semantics></math>
+to obtain
+<span class="equation" id="equation-14" tabindex="0" role="group" aria-label="Displayed equation 14 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo>=</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">5x+1=A(x+2)+B(x-1).</annotation></semantics></math></span>
+We have two unknowns,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>.
+How can we find them? Notice that if we take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x=1</annotation></semantics></math>,
+the term containing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+will become zero. Similarly, if we take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x=-2</annotation></semantics></math>,
+the term containing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+will become zero. Thus,
+<span class="equation" id="equation-15" tabindex="0" role="group" aria-label="Displayed equation 15 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mn>6</mn></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>3</mn><mi>A</mi></mtd><mtd columnalign="right" style="text-align: right"><mo>⇒</mo><mspace width="1.0em"></mspace><mi>A</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>2</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>−</mi><mn>9</mn></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>−</mi><mn>3</mn><mi>B</mi></mtd><mtd columnalign="right" style="text-align: right"><mo>⇒</mo><mspace width="1.0em"></mspace><mi>B</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>3</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+6&amp;=3A &amp;\Rightarrow\quad A&amp;=2,\\
+-9&amp;=-3B &amp;\Rightarrow\quad B&amp;=3.
+\end{aligned}</annotation></semantics></math></span> Therefore,
+<span class="equation" id="equation-16" tabindex="0" role="group" aria-label="Displayed equation 16 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>5</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mn>2</mn><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mfrac><mn>3</mn><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{5x+1}{(x-1)(x+2)}=\frac{2}{x-1}+\frac{3}{x+2}.</annotation></semantics></math></span></p>
+<p><strong>Problem.</strong> Decompose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mn>3</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><annotation encoding="application/x-tex">\frac{3x+7}{(x+1)(x+3)}</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Set up the decomposition and clear
+denominators:
+<span class="equation" id="equation-17" tabindex="0" role="group" aria-label="Displayed equation 17 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mrow><mn>3</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mi>A</mi><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mfrac><mi>B</mi><mrow><mi>x</mi><mo>+</mo><mn>3</mn></mrow></mfrac><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mn>3</mn><mi>x</mi><mo>+</mo><mn>7</mn></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>A</mi><mo>+</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\frac{3x+7}{(x+1)(x+3)}&amp;=\frac{A}{x+1}+\frac{B}{x+3},\\
+3x+7&amp;=A(x+3)+B(x+1)\\
+&amp;=(A+B)x+(3A+B).
+\end{aligned}</annotation></semantics></math></span> We now compare the
+coefficients of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and the constant terms on both sides. Since the equality holds for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+these coefficients must be equal:
+<span class="equation" id="equation-18" tabindex="0" role="group" aria-label="Displayed equation 18 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi><mo>:</mo></mtd><mtd columnalign="left" style="text-align: left"><mspace width="2.0em"></mspace><mi>A</mi><mo>+</mo><mi>B</mi><mo>=</mo><mn>3</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mtext mathvariant="normal">constant</mtext><mo>:</mo></mtd><mtd columnalign="left" style="text-align: left"><mspace width="2.0em"></mspace><mn>3</mn><mi>A</mi><mo>+</mo><mi>B</mi><mo>=</mo><mn>7</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+x:&amp;\qquad A+B=3,\\
+\text{constant}:&amp;\qquad 3A+B=7.
+\end{aligned}</annotation></semantics></math></span> Subtract the first
+equation from the second to obtain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>A</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2A=4</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">A=2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">B=1</annotation></semantics></math>.
+Hence,
+<span class="equation" id="equation-19" tabindex="0" role="group" aria-label="Displayed equation 19 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>3</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mn>2</mn><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mi>x</mi><mo>+</mo><mn>3</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{3x+7}{(x+1)(x+3)}=\frac{2}{x+1}+\frac{1}{x+3}.</annotation></semantics></math></span></p>
+<p><strong>Problem.</strong> Decompose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><annotation encoding="application/x-tex">\frac{2x^2+3x-1}{x(x-1)(x+2)}</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Write
+<span class="equation" id="equation-20" tabindex="0" role="group" aria-label="Displayed equation 20 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mi>A</mi><mi>x</mi></mfrac><mo>+</mo><mfrac><mi>B</mi><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mfrac><mi>C</mi><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{2x^2+3x-1}{x(x-1)(x+2)}=\frac{A}{x}+\frac{B}{x-1}+\frac{C}{x+2}.</annotation></semantics></math></span>
+Clear denominators:
+<span class="equation" id="equation-21" tabindex="0" role="group" aria-label="Displayed equation 21 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>1</mn><mo>=</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>B</mi><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>C</mi><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">2x^2+3x-1=A(x-1)(x+2)+Bx(x+2)+Cx(x-1).</annotation></semantics></math></span>
+Evaluating the identity at the three roots gives
+<span class="equation" id="equation-22" tabindex="0" role="group" aria-label="Displayed equation 22 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi><mo>=</mo><mn>0</mn><mo>:</mo></mtd><mtd columnalign="left" style="text-align: left"><mspace width="1.0em"></mspace><mo>−</mo><mn>1</mn><mo>=</mo><mi>−</mi><mn>2</mn><mi>A</mi></mtd><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>⇒</mo><mi>A</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi><mo>=</mo><mn>1</mn><mo>:</mo></mtd><mtd columnalign="left" style="text-align: left"><mspace width="1.0em"></mspace><mn>4</mn><mo>=</mo><mn>3</mn><mi>B</mi></mtd><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>⇒</mo><mi>B</mi><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi><mo>=</mo><mi>−</mi><mn>2</mn><mo>:</mo></mtd><mtd columnalign="left" style="text-align: left"><mspace width="1.0em"></mspace><mn>1</mn><mo>=</mo><mn>6</mn><mi>C</mi></mtd><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>⇒</mo><mi>C</mi><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+x=0:&amp;\quad -1=-2A &amp;&amp;\Rightarrow A=\frac12,\\
+x=1:&amp;\quad 4=3B &amp;&amp;\Rightarrow B=\frac43,\\
+x=-2:&amp;\quad 1=6C &amp;&amp;\Rightarrow C=\frac16.
+\end{aligned}</annotation></semantics></math></span> Thus,
+<span class="equation" id="equation-23" tabindex="0" role="group" aria-label="Displayed equation 23 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>x</mi></mrow></mfrac><mo>+</mo><mfrac><mn>4</mn><mrow><mn>3</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>6</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{2x^2+3x-1}{x(x-1)(x+2)}=\frac{1}{2x}+\frac{4}{3(x-1)}+\frac{1}{6(x+2)}.</annotation></semantics></math></span></p>
+<h2 class="unnumbered" id="repeated-linear-factors">5. Repeated linear
+factors</h2>
+<p><strong>Problem.</strong> Decompose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><annotation encoding="application/x-tex">\frac{3x^2+2x+1}{(x-1)^2(x+1)}</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> The factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x-1</annotation></semantics></math>
+occurs twice, so both powers must appear:
+<span class="equation" id="equation-24" tabindex="0" role="group" aria-label="Displayed equation 24 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mi>A</mi><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mfrac><mi>B</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mo>+</mo><mfrac><mi>C</mi><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{3x^2+2x+1}{(x-1)^2(x+1)}=\frac{A}{x-1}+\frac{B}{(x-1)^2}+\frac{C}{x+1}.</annotation></semantics></math></span>
+Multiply by the original denominator:
+<span class="equation" id="equation-25" tabindex="0" role="group" aria-label="Displayed equation 25 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo>=</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>C</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">3x^2+2x+1=A(x-1)(x+1)+B(x+1)+C(x-1)^2.</annotation></semantics></math></span>
+First, use the roots of the denominator to eliminate as many unknowns as
+possible:
+<span class="equation" id="equation-26" tabindex="0" role="group" aria-label="Displayed equation 26 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi><mo>=</mo><mn>1</mn><mo>:</mo></mtd><mtd columnalign="left" style="text-align: left"><mspace width="2.0em"></mspace><mn>6</mn><mo>=</mo><mn>2</mn><mi>B</mi></mtd><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>⇒</mo><mi>B</mi><mo>=</mo><mn>3</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi><mo>=</mo><mi>−</mi><mn>1</mn><mo>:</mo></mtd><mtd columnalign="left" style="text-align: left"><mspace width="2.0em"></mspace><mn>2</mn><mo>=</mo><mn>4</mn><mi>C</mi></mtd><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>⇒</mo><mi>C</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+x=1:&amp;\qquad 6=2B &amp;&amp;\Rightarrow B=3,\\
+x=-1:&amp;\qquad 2=4C &amp;&amp;\Rightarrow C=\frac12.
+\end{aligned}</annotation></semantics></math></span> We still need to find
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>.
+Expanding the right-hand side of the polynomial identity gives
+<span class="equation" id="equation-27" tabindex="0" role="group" aria-label="Displayed equation 27 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo>−</mo><mn>2</mn><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>A</mi><mo>+</mo><mi>B</mi><mo>+</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">3x^2+2x+1=(A+C)x^2+(B-2C)x+(-A+B+C).</annotation></semantics></math></span>
+Comparing the coefficients of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mn>2</mn></msup><annotation encoding="application/x-tex">x^2</annotation></semantics></math>,
+we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>C</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">A+C=3</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">C=\frac12</annotation></semantics></math>,
+we obtain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mfrac><mn>5</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">A=\frac52</annotation></semantics></math>.</p>
+<p>Therefore,
+<span class="equation" id="equation-28" tabindex="0" role="group" aria-label="Displayed equation 28 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mn>5</mn><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>+</mo><mfrac><mn>3</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{3x^2+2x+1}{(x-1)^2(x+1)}=\frac{5}{2(x-1)}+\frac{3}{(x-1)^2}+\frac{1}{2(x+1)}.</annotation></semantics></math></span>
+Substitution at the repeated root determines the coefficient of the
+highest power, but additional information is needed for the other
+coefficients.</p>
+<p><strong>Problem.</strong> Decompose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>4</mn></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup></mfrac><annotation encoding="application/x-tex">\frac{2x^2-3x+4}{(x-2)^3}</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Write
+<span class="equation" id="equation-29" tabindex="0" role="group" aria-label="Displayed equation 29 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>4</mn></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup></mfrac><mo>=</mo><mfrac><mi>A</mi><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mo>+</mo><mfrac><mi>B</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mo>+</mo><mfrac><mi>C</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{2x^2-3x+4}{(x-2)^3}=\frac{A}{x-2}+\frac{B}{(x-2)^2}+\frac{C}{(x-2)^3}.</annotation></semantics></math></span>
+Multiplying by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><annotation encoding="application/x-tex">(x-2)^3</annotation></semantics></math>
+gives
+<span class="equation" id="equation-30" tabindex="0" role="group" aria-label="Displayed equation 30 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>4</mn></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>A</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>C</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>A</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>4</mn><mi>A</mi><mo>+</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>A</mi><mo>−</mo><mn>2</mn><mi>B</mi><mo>+</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+2x^2-3x+4&amp;=A(x-2)^2+B(x-2)+C\\
+&amp;=Ax^2+(-4A+B)x+(4A-2B+C).
+\end{aligned}</annotation></semantics></math></span> Comparing the coefficients
+of each power of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+we obtain
+<span class="equation" id="equation-31" tabindex="0" role="group" aria-label="Displayed equation 31 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msup><mi>x</mi><mn>2</mn></msup><mo>:</mo></mtd><mtd columnalign="left" style="text-align: left"><mspace width="2.0em"></mspace><mi>A</mi><mo>=</mo><mn>2</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi><mo>:</mo></mtd><mtd columnalign="left" style="text-align: left"><mspace width="2.0em"></mspace><mo>−</mo><mn>4</mn><mi>A</mi><mo>+</mo><mi>B</mi><mo>=</mo><mi>−</mi><mn>3</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mtext mathvariant="normal">constant</mtext><mo>:</mo></mtd><mtd columnalign="left" style="text-align: left"><mspace width="2.0em"></mspace><mn>4</mn><mi>A</mi><mo>−</mo><mn>2</mn><mi>B</mi><mo>+</mo><mi>C</mi><mo>=</mo><mn>4</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+x^2:&amp;\qquad A=2,\\
+x:&amp;\qquad -4A+B=-3,\\
+\text{constant}:&amp;\qquad 4A-2B+C=4.
+\end{aligned}</annotation></semantics></math></span> Substitute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">A=2</annotation></semantics></math>
+into the second equation to obtain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">B=5</annotation></semantics></math>.
+Now substitute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">A=2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">B=5</annotation></semantics></math>
+into the third equation to obtain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">C=6</annotation></semantics></math>.
+Therefore,
+<span class="equation" id="equation-32" tabindex="0" role="group" aria-label="Displayed equation 32 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>4</mn></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup></mfrac><mo>=</mo><mfrac><mn>2</mn><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mo>+</mo><mfrac><mn>5</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mo>+</mo><mfrac><mn>6</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{2x^2-3x+4}{(x-2)^3}=\frac{2}{x-2}+\frac{5}{(x-2)^2}+\frac{6}{(x-2)^3}.</annotation></semantics></math></span></p>
+<h2 class="unnumbered" id="irreducible-quadratic-factors">6. Irreducible
+quadratic factors</h2>
+<p><strong>Problem.</strong> Decompose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><annotation encoding="application/x-tex">\frac{2x^2+3x+7}{(x-1)(x^2+4)}</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">x^2+4</annotation></semantics></math>
+is irreducible over the reals, its numerator must be linear in general:
+<span class="equation" id="equation-33" tabindex="0" role="group" aria-label="Displayed equation 33 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mi>A</mi><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>B</mi><mi>x</mi><mo>+</mo><mi>C</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{2x^2+3x+7}{(x-1)(x^2+4)}=\frac{A}{x-1}+\frac{Bx+C}{x^2+4}.</annotation></semantics></math></span>
+Clear the denominators and expand:
+<span class="equation" id="equation-34" tabindex="0" role="group" aria-label="Displayed equation 34 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>7</mn></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mi>x</mi><mo>+</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>C</mi><mo>−</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>A</mi><mo>−</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+2x^2+3x+7&amp;=A(x^2+4)+(Bx+C)(x-1)\\
+&amp;=(A+B)x^2+(C-B)x+(4A-C).
+\end{aligned}</annotation></semantics></math></span> The coefficient equations
+are
+<span class="equation" id="equation-35" tabindex="0" role="group" aria-label="Displayed equation 35 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>B</mi><mo>=</mo><mn>2</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>C</mi><mo>−</mo><mi>B</mi><mo>=</mo><mn>3</mn><mo>,</mo><mspace width="2.0em"></mspace><mn>4</mn><mi>A</mi><mo>−</mo><mi>C</mi><mo>=</mo><mn>7</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">A+B=2,\qquad C-B=3,\qquad 4A-C=7.</annotation></semantics></math></span>
+We could solve this system directly. However, if we take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x=1</annotation></semantics></math>
+in the unexpanded identity, the term containing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+disappears. Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>=</mo><mn>5</mn><mi>A</mi></mrow><annotation encoding="application/x-tex">12=5A</annotation></semantics></math>,
+giving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mfrac><mn>12</mn><mn>5</mn></mfrac></mrow><annotation encoding="application/x-tex">A=\frac{12}{5}</annotation></semantics></math>.
+Substituting this value into the first two coefficient equations gives
+<span class="equation" id="equation-36" tabindex="0" role="group" aria-label="Displayed equation 36 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>B</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>2</mn><mo>−</mo><mfrac><mn>12</mn><mn>5</mn></mfrac><mo>=</mo><mi>−</mi><mfrac><mn>2</mn><mn>5</mn></mfrac><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>C</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>3</mn><mo>+</mo><mi>B</mi><mo>=</mo><mfrac><mn>13</mn><mn>5</mn></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+B&amp;=2-\frac{12}{5}=-\frac25,\\
+C&amp;=3+B=\frac{13}{5}.
+\end{aligned}</annotation></semantics></math></span> The decomposition is
+<span class="equation" id="equation-37" tabindex="0" role="group" aria-label="Displayed equation 37 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mn>12</mn><mrow><mn>5</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>−</mi><mn>2</mn><mi>x</mi><mo>+</mo><mn>13</mn></mrow><mrow><mn>5</mn><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{2x^2+3x+7}{(x-1)(x^2+4)}=\frac{12}{5(x-1)}+\frac{-2x+13}{5(x^2+4)}.</annotation></semantics></math></span></p>
+<p><strong>Problem.</strong> Decompose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><annotation encoding="application/x-tex">\frac{3x^2+5}{(x^2+1)(x^2+4)}</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Start with the general form
+<span class="equation" id="equation-38" tabindex="0" role="group" aria-label="Displayed equation 38 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>A</mi><mi>x</mi><mo>+</mo><mi>B</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>C</mi><mi>x</mi><mo>+</mo><mi>D</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{3x^2+5}{(x^2+1)(x^2+4)}=\frac{Ax+B}{x^2+1}+\frac{Cx+D}{x^2+4}.</annotation></semantics></math></span>
+After clearing denominators, the polynomial identity is
+<span class="equation" id="equation-39" tabindex="0" role="group" aria-label="Displayed equation 39 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>x</mi><mo>+</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>C</mi><mi>x</mi><mo>+</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo>+</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>A</mi><mo>+</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>B</mi><mo>+</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+3x^2+5&amp;=(Ax+B)(x^2+4)+(Cx+D)(x^2+1)\\
+&amp;=(A+C)x^3+(B+D)x^2+(4A+C)x+(4B+D).
+\end{aligned}</annotation></semantics></math></span> Comparing coefficients
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>C</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A+C=0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>A</mi><mo>+</mo><mi>C</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">4A+C=0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>+</mo><mi>D</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">B+D=3</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>B</mi><mo>+</mo><mi>D</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">4B+D=5</annotation></semantics></math>.
+Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>C</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A=C=0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">B=2/3</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>7</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">D=7/3</annotation></semantics></math>.
+Therefore,
+<span class="equation" id="equation-40" tabindex="0" role="group" aria-label="Displayed equation 40 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mn>2</mn><mrow><mn>3</mn><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>+</mo><mfrac><mn>7</mn><mrow><mn>3</mn><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{3x^2+5}{(x^2+1)(x^2+4)}=\frac{2}{3(x^2+1)}+\frac{7}{3(x^2+4)}.</annotation></semantics></math></span>
+In this example, the linear numerator terms vanish; this is a
+consequence of solving the system, not a reason to omit them
+initially.</p>
+<h2 class="unnumbered" id="repeated-irreducible-quadratic-factors">7.
+Repeated irreducible quadratic factors</h2>
+<p><strong>Problem.</strong> Decompose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><annotation encoding="application/x-tex">\frac{2x^3+3x^2+5x+7}{(x^2+1)^2}</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Include a linear numerator over both
+powers:
+<span class="equation" id="equation-41" tabindex="0" role="group" aria-label="Displayed equation 41 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><mrow><mi>A</mi><mi>x</mi><mo>+</mo><mi>B</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>C</mi><mi>x</mi><mo>+</mo><mi>D</mi></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{2x^3+3x^2+5x+7}{(x^2+1)^2}=\frac{Ax+B}{x^2+1}+\frac{Cx+D}{(x^2+1)^2}.</annotation></semantics></math></span>
+Clearing denominators and expanding gives
+<span class="equation" id="equation-42" tabindex="0" role="group" aria-label="Displayed equation 42 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>7</mn></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>x</mi><mo>+</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>C</mi><mi>x</mi><mo>+</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>A</mi><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mi>B</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo>+</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+2x^3+3x^2+5x+7&amp;=(Ax+B)(x^2+1)+(Cx+D)\\
+&amp;=Ax^3+Bx^2+(A+C)x+(B+D).
+\end{aligned}</annotation></semantics></math></span> Comparing coefficients
+yields
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">A=2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">B=3</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">C=3</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">D=4</annotation></semantics></math>.
+Thus,
+<span class="equation" id="equation-43" tabindex="0" role="group" aria-label="Displayed equation 43 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>3</mn><mi>x</mi><mo>+</mo><mn>4</mn></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{2x^3+3x^2+5x+7}{(x^2+1)^2}=\frac{2x+3}{x^2+1}+\frac{3x+4}{(x^2+1)^2}.</annotation></semantics></math></span></p>
+<h2 class="unnumbered"
+id="improper-rational-functions-and-polynomial-division">8. Improper
+rational functions and polynomial division</h2>
+<p>If the degree of the numerator is greater than or equal to that of
+the denominator, write
+<span class="equation" id="equation-44" tabindex="0" role="group" aria-label="Displayed equation 44 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mfrac><mrow><mi>R</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">\frac{P(x)}{Q(x)}=S(x)+\frac{R(x)}{Q(x)},</annotation></semantics></math></span>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+is the polynomial quotient and the remainder
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+has degree less than that of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+(or is zero). Then decompose only the proper fractional part.</p>
+<p><strong>Problem.</strong> Decompose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>4</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></mfrac><annotation encoding="application/x-tex">\frac{x^3+2x^2+3x+4}{x^2-1}</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> First, compare the degrees of the
+numerator and denominator. Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">3\ge2</annotation></semantics></math>,
+we cannot start with partial fractions. We need to perform polynomial
+division. The first term in the quotient is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+and the second term is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>:
+<span class="equation" id="equation-45" tabindex="0" role="group" aria-label="Displayed equation 45 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>4</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>6</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+(x^3+2x^2+3x+4)-x(x^2-1)&amp;=2x^2+4x+4,\\
+(2x^2+4x+4)-2(x^2-1)&amp;=4x+6.
+\end{aligned}</annotation></semantics></math></span> The remainder has degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>,
+which is less than the degree of the denominator. Thus,
+<span class="equation" id="equation-46" tabindex="0" role="group" aria-label="Displayed equation 46 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>4</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>+</mo><mfrac><mrow><mn>4</mn><mi>x</mi><mo>+</mo><mn>6</mn></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{x^3+2x^2+3x+4}{x^2-1}=x+2+\frac{4x+6}{(x-1)(x+1)}.</annotation></semantics></math></span>
+Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>4</mn><mi>x</mi><mo>+</mo><mn>6</mn></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mi>A</mi><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mfrac><mi>B</mi><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{4x+6}{(x-1)(x+1)}=\frac{A}{x-1}+\frac{B}{x+1}</annotation></semantics></math>.
+Clearing denominators gives
+<span class="equation" id="equation-47" tabindex="0" role="group" aria-label="Displayed equation 47 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>x</mi><mo>+</mo><mn>6</mn><mo>=</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">4x+6=A(x+1)+B(x-1).</annotation></semantics></math></span>
+Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x=1</annotation></semantics></math>
+to obtain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">A=5</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">x=-1</annotation></semantics></math>
+to obtain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">B=-1</annotation></semantics></math>.
+Hence,
+<span class="equation" id="equation-48" tabindex="0" role="group" aria-label="Displayed equation 48 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>4</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>+</mo><mfrac><mn>5</mn><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>−</mo><mfrac><mn>1</mn><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{x^3+2x^2+3x+4}{x^2-1}=x+2+\frac{5}{x-1}-\frac{1}{x+1}.</annotation></semantics></math></span></p>
+<h2 class="unnumbered" id="using-partial-fractions-to-integrate">9.
+Using partial fractions to integrate</h2>
+<h3 class="unnumbered" id="linear-denominator-formulas">Linear
+denominator formulas</h3>
+<p>For a constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>,
+on any interval not containing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>,
+<span class="equation" id="equation-49" tabindex="0" role="group" aria-label="Displayed equation 49 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>x</mi><mo>−</mo><mi>a</mi></mrow></mfrac></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mi>C</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>m</mi></msup></mfrac></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>m</mi></mrow></msup><mrow><mn>1</mn><mo>−</mo><mi>m</mi></mrow></mfrac><mo>+</mo><mi>C</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>≥</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\int\frac{dx}{x-a}&amp;=\ln|x-a|+C,\\
+\int\frac{dx}{(x-a)^m}&amp;=\frac{(x-a)^{1-m}}{1-m}+C\qquad(m\ge2).
+\end{aligned}</annotation></semantics></math></span> For a nonzero constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+and constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>,
+a non-monic linear denominator requires the factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">1/k</annotation></semantics></math>:
+<span class="equation" id="equation-50" tabindex="0" role="group" aria-label="Displayed equation 50 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>k</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mi>k</mi></mfrac><mo>ln</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>k</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mi>C</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\int\frac{dx}{kx+b}=\frac1k\ln|kx+b|+C.</annotation></semantics></math></span></p>
+<p><strong>Problem.</strong> Evaluate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mfrac><mrow><mn>3</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int\frac{3x+7}{(x+1)(x+3)}\,dx</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> First, we need to decompose the integrand.
+In Section 4, we showed that
+<span class="equation" id="equation-51" tabindex="0" role="group" aria-label="Displayed equation 51 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>3</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mn>2</mn><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mi>x</mi><mo>+</mo><mn>3</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{3x+7}{(x+1)(x+3)}=\frac{2}{x+1}+\frac{1}{x+3}.</annotation></semantics></math></span>
+We can now integrate each fraction separately:
+<span class="equation" id="equation-52" tabindex="0" role="group" aria-label="Displayed equation 52 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mfrac><mrow><mn>3</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo>∫</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>2</mn><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mi>x</mi><mo>+</mo><mn>3</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>2</mn><mo>ln</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mi>C</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\int\frac{3x+7}{(x+1)(x+3)}\,dx
+&amp;=\int\left(\frac{2}{x+1}+\frac{1}{x+3}\right)\,dx\\
+&amp;=2\ln|x+1|+\ln|x+3|+C.
+\end{aligned}</annotation></semantics></math></span> The result holds
+separately on intervals not containing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">-3</annotation></semantics></math>.</p>
+<p><strong>Problem.</strong> Evaluate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mfrac><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int\frac{3x^2+2x+1}{(x-1)^2(x+1)}\,dx</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Using the decomposition obtained in
+Section 5, we have
+<span class="equation" id="equation-53" tabindex="0" role="group" aria-label="Displayed equation 53 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mn>5</mn><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>+</mo><mfrac><mn>3</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{3x^2+2x+1}{(x-1)^2(x+1)}=\frac{5}{2(x-1)}+\frac{3}{(x-1)^2}+\frac{1}{2(x+1)}.</annotation></semantics></math></span>
+Now integrate each term separately:
+<span class="equation" id="equation-54" tabindex="0" role="group" aria-label="Displayed equation 54 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mfrac><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>5</mn><mn>2</mn></mfrac><mo>ln</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mfrac><mn>3</mn><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mspace width="1.0em"></mspace><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>ln</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mi>C</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\int\frac{3x^2+2x+1}{(x-1)^2(x+1)}\,dx
+&amp;=\frac52\ln|x-1|-\frac{3}{x-1}\\
+&amp;\quad+\frac12\ln|x+1|+C.
+\end{aligned}</annotation></semantics></math></span> Only the first power of a
+linear denominator produces a logarithm. Higher powers use the power
+rule.</p>
+<h3 class="unnumbered"
+id="integrating-a-linear-numerator-over-an-irreducible-quadratic">Integrating
+a linear numerator over an irreducible quadratic</h3>
+<p>For a monic irreducible quadratic
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">q(x)=x^2+bx+c</annotation></semantics></math>,
+rewrite the numerator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>+</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">Ax+B</annotation></semantics></math>
+as a multiple of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">q&#39;(x)</annotation></semantics></math>
+plus a constant:
+<span class="equation" id="equation-55" tabindex="0" role="group" aria-label="Displayed equation 55 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>+</mo><mi>B</mi><mo>=</mo><mfrac><mi>A</mi><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo>−</mo><mfrac><mrow><mi>A</mi><mi>b</mi></mrow><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">Ax+B=\frac{A}{2}(2x+b)+\left(B-\frac{Ab}{2}\right).</annotation></semantics></math></span>
+The first term integrates to a logarithm of the quadratic. For the
+remaining term, complete the square:
+<span class="equation" id="equation-56" tabindex="0" role="group" aria-label="Displayed equation 56 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mfrac><mi>b</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mi>d</mi><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>d</mi><mo>=</mo><msqrt><mrow><mi>c</mi><mo>−</mo><mfrac><msup><mi>b</mi><mn>2</mn></msup><mn>4</mn></mfrac></mrow></msqrt><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">q(x)=\left(x+\frac b2\right)^2+d^2,\qquad d=\sqrt{c-\frac{b^2}{4}}&gt;0.</annotation></semantics></math></span>
+Consequently,
+<span class="equation" id="equation-57" tabindex="0" role="group" aria-label="Displayed equation 57 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mfrac><mrow><mi>A</mi><mi>x</mi><mo>+</mo><mi>B</mi></mrow><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mi>A</mi><mn>2</mn></mfrac><mo>ln</mo><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mspace width="1.0em"></mspace><mo>+</mo><mfrac><mrow><mi>B</mi><mo>−</mo><mi>A</mi><mi>b</mi><mi>/</mi><mn>2</mn></mrow><mi>d</mi></mfrac><mo>arctan</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mi>b</mi><mi>/</mi><mn>2</mn></mrow><mi>d</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>C</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\int\frac{Ax+B}{q(x)}\,dx
+&amp;=\frac{A}{2}\ln q(x)\\
+&amp;\quad+\frac{B-Ab/2}{d}\arctan\left(\frac{x+b/2}{d}\right)+C.
+\end{aligned}</annotation></semantics></math></span> Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">q(x)&gt;0</annotation></semantics></math>
+for all real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+so no absolute value is needed in the logarithm. A quadratic with
+leading coefficient different from one can first be normalized by
+dividing numerator and denominator by that coefficient.</p>
+<p><strong>Problem.</strong> Evaluate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mfrac><mrow><mn>3</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>13</mn></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int\frac{3x+7}{x^2+4x+13}\,dx</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> The derivative of the denominator is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2x+4</annotation></semantics></math>.
+Rewrite the numerator as
+<span class="equation" id="equation-58" tabindex="0" role="group" aria-label="Displayed equation 58 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>x</mi><mo>+</mo><mn>7</mn><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">3x+7=\frac32(2x+4)+1.</annotation></semantics></math></span>
+Also,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>13</mn><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">x^2+4x+13=(x+2)^2+9</annotation></semantics></math>.
+Thus,
+<span class="equation" id="equation-59" tabindex="0" role="group" aria-label="Displayed equation 59 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mfrac><mrow><mn>3</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>13</mn></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>∫</mo><mfrac><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mn>4</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>13</mn></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mspace width="1.0em"></mspace><mo>+</mo><mo>∫</mo><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>9</mn></mrow></mfrac></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>13</mn><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mspace width="1.0em"></mspace><mo>+</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>arctan</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow><mn>3</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>C</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\int\frac{3x+7}{x^2+4x+13}\,dx
+&amp;=\frac32\int\frac{2x+4}{x^2+4x+13}\,dx\\
+&amp;\quad+\int\frac{dx}{(x+2)^2+9}\\
+&amp;=\frac32\ln(x^2+4x+13)\\
+&amp;\quad+\frac13\arctan\left(\frac{x+2}{3}\right)+C.
+\end{aligned}</annotation></semantics></math></span></p>
+<p><strong>Problem.</strong> Evaluate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mfrac><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int\frac{2x^2+3x+7}{(x-1)(x^2+4)}\,dx</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Recall from Section 6 that
+<span class="equation" id="equation-60" tabindex="0" role="group" aria-label="Displayed equation 60 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mn>12</mn><mrow><mn>5</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>−</mi><mn>2</mn><mi>x</mi><mo>+</mo><mn>13</mn></mrow><mrow><mn>5</mn><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{2x^2+3x+7}{(x-1)(x^2+4)}=\frac{12}{5(x-1)}+\frac{-2x+13}{5(x^2+4)}.</annotation></semantics></math></span>
+The first term gives a logarithm. For the second term, separate the
+numerator into two terms so that we can use the logarithm and inverse
+tangent formulas:
+<span class="equation" id="equation-61" tabindex="0" role="group" aria-label="Displayed equation 61 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mfrac><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>12</mn><mn>5</mn></mfrac><mo>∫</mo><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mo>∫</mo><mfrac><mrow><mn>2</mn><mi>x</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mspace width="1.0em"></mspace><mo>+</mo><mfrac><mn>13</mn><mn>5</mn></mfrac><mo>∫</mo><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn></mrow></mfrac></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>12</mn><mn>5</mn></mfrac><mo>ln</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mspace width="1.0em"></mspace><mo>+</mo><mfrac><mn>13</mn><mn>10</mn></mfrac><mo>arctan</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>x</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>C</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\int\frac{2x^2+3x+7}{(x-1)(x^2+4)}\,dx
+&amp;=\frac{12}{5}\int\frac{dx}{x-1}-\frac15\int\frac{2x}{x^2+4}\,dx\\
+&amp;\quad+\frac{13}{5}\int\frac{dx}{x^2+4}\\
+&amp;=\frac{12}{5}\ln|x-1|-\frac15\ln(x^2+4)\\
+&amp;\quad+\frac{13}{10}\arctan\left(\frac{x}{2}\right)+C.
+\end{aligned}</annotation></semantics></math></span></p>
+<p><strong>Problem.</strong> Evaluate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mfrac><mrow><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int\frac{2x^3+3x^2+5x+7}{(x^2+1)^2}\,dx</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Using the decomposition from Section 7,
+<span class="equation" id="equation-62" tabindex="0" role="group" aria-label="Displayed equation 62 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>3</mn><mi>x</mi><mo>+</mo><mn>4</mn></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{2x^3+3x^2+5x+7}{(x^2+1)^2}=\frac{2x+3}{x^2+1}+\frac{3x+4}{(x^2+1)^2}.</annotation></semantics></math></span>
+Split the integral into four terms:
+<span class="equation" id="equation-63" tabindex="0" role="group" aria-label="Displayed equation 63 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mfrac><mrow><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo>∫</mo><mfrac><mrow><mn>2</mn><mi>x</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>+</mo><mn>3</mn><mo>∫</mo><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></mfrac></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mspace width="1.0em"></mspace><mo>+</mo><mn>3</mn><mo>∫</mo><mfrac><mi>x</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>+</mo><mn>4</mn><mo>∫</mo><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\int\frac{2x^3+3x^2+5x+7}{(x^2+1)^2}\,dx
+&amp;=\int\frac{2x}{x^2+1}\,dx+3\int\frac{dx}{x^2+1}\\
+&amp;\quad+3\int\frac{x}{(x^2+1)^2}\,dx+4\int\frac{dx}{(x^2+1)^2}.
+\end{aligned}</annotation></semantics></math></span> The third integral follows
+by substitution with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">u=x^2+1</annotation></semantics></math>.
+For the fourth integral, observe that
+<span class="equation" id="equation-64" tabindex="0" role="group" aria-label="Displayed equation 64 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>x</mi><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{d}{dx}\left(\frac{x}{1+x^2}\right)=\frac{1-x^2}{(1+x^2)^2}.</annotation></semantics></math></span>
+Adding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1/(1+x^2)</annotation></semantics></math>
+to this derivative gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2/(1+x^2)^2</annotation></semantics></math>.
+Integrating that identity gives
+<span class="equation" id="equation-65" tabindex="0" role="group" aria-label="Displayed equation 65 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><mi>x</mi><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>arctan</mo><mi>x</mi><mo>+</mo><mi>C</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\int\frac{dx}{(1+x^2)^2}=\frac{x}{2(1+x^2)}+\frac12\arctan x+C.</annotation></semantics></math></span>
+Combining the four antiderivatives and collecting constants,
+<span class="equation" id="equation-66" tabindex="0" role="group" aria-label="Displayed equation 66 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mfrac><mrow><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>5</mn><mo>arctan</mo><mi>x</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mspace width="1.0em"></mspace><mo>+</mo><mfrac><mrow><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn><mi>/</mi><mn>2</mn></mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mi>C</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\int\frac{2x^3+3x^2+5x+7}{(x^2+1)^2}\,dx
+&amp;=\ln(1+x^2)+5\arctan x\\
+&amp;\quad+\frac{2x-3/2}{1+x^2}+C.
+\end{aligned}</annotation></semantics></math></span> Repeated quadratic
+integrals may require extra identities, substitution or other
+integration techniques after decomposition.</p>
+<h2 class="unnumbered"
+id="application-to-separable-differential-equations">10. Application to
+separable differential equations</h2>
+<p><strong>Problem.</strong> Solve
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>′</mi><mo>=</mo><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y&#39;=y(1-y)</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">y(0)=1/3</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> First note that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y=0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=1</annotation></semantics></math>
+are equilibrium solutions. For a non-equilibrium solution, separate
+variables:
+<span class="equation" id="equation-67" tabindex="0" role="group" aria-label="Displayed equation 67 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{dy}{y(1-y)}=dt.</annotation></semantics></math></span>
+Decompose the rational function:
+<span class="equation" id="equation-68" tabindex="0" role="group" aria-label="Displayed equation 68 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mi>A</mi><mi>y</mi></mfrac><mo>+</mo><mfrac><mi>B</mi><mrow><mn>1</mn><mo>−</mo><mi>y</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{1}{y(1-y)}=\frac{A}{y}+\frac{B}{1-y}.</annotation></semantics></math></span>
+Multiplying by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y(1-y)</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>=</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>B</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">1=A(1-y)+By</annotation></semantics></math>.
+Therefore,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>B</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">A=B=1</annotation></semantics></math>.
+Integrate both sides:
+<span class="equation" id="equation-69" tabindex="0" role="group" aria-label="Displayed equation 69 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mi>y</mi></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>y</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo>∫</mo><mi>d</mi><mi>t</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mo>ln</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">|</mo><mn>1</mn><mo>−</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>t</mi><mo>+</mo><mi>C</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mo>ln</mo><mrow><mo stretchy="true" form="prefix">|</mo><mfrac><mi>y</mi><mrow><mn>1</mn><mo>−</mo><mi>y</mi></mrow></mfrac><mo stretchy="true" form="postfix">|</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>t</mi><mo>+</mo><mi>C</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\int\left(\frac1y+\frac{1}{1-y}\right)\,dy&amp;=\int dt,\\
+\ln|y|-\ln|1-y|&amp;=t+C,\\
+\ln\left|\frac{y}{1-y}\right|&amp;=t+C.
+\end{aligned}</annotation></semantics></math></span> For the initial value
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math>,
+the solution lies on the branch
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>y</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;y&lt;1</annotation></semantics></math>.
+Exponentiation gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>K</mi><msup><mi>e</mi><mi>t</mi></msup></mrow><annotation encoding="application/x-tex">y/(1-y)=Ke^t</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">K&gt;0</annotation></semantics></math>.
+Solving for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>,
+<span class="equation" id="equation-70" tabindex="0" role="group" aria-label="Displayed equation 70 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>K</mi><msup><mi>e</mi><mi>t</mi></msup></mrow><mrow><mn>1</mn><mo>+</mo><mi>K</mi><msup><mi>e</mi><mi>t</mi></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">y(t)=\frac{Ke^t}{1+Ke^t}.</annotation></semantics></math></span>
+At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn><mo>=</mo><mi>K</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>K</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1/3=K/(1+K)</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">K=1/2</annotation></semantics></math>.
+Thus,
+<span class="equation" id="equation-71" tabindex="0" role="group" aria-label="Displayed equation 71 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mn>2</mn><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">y(t)=\frac{1}{1+2e^{-t}}.</annotation></semantics></math></span>
+This formula is defined for all real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>,
+satisfies the initial condition, and takes values strictly between zero
+and one. Direct differentiation verifies the differential equation.</p>
+<h2 class="unnumbered"
+id="application-to-inverse-laplace-transforms">11. Application to
+inverse Laplace transforms</h2>
+<p>Partial fractions are also useful for expressing rational functions
+of the Laplace variable
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+in forms that can be inverted using a transform table.</p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ge0</annotation></semantics></math>,
+real constants
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b&gt;0</annotation></semantics></math>,
+and positive integers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>,
+the relevant inverse transforms are
+<span class="equation" id="equation-72" tabindex="0" role="group" aria-label="Displayed equation 72 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msup><mi>ℒ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">{</mo><mfrac><mn>1</mn><mrow><mi>s</mi><mo>−</mo><mi>a</mi></mrow></mfrac><mo stretchy="true" form="postfix">}</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msup><mi>e</mi><mrow><mi>a</mi><mi>t</mi></mrow></msup><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msup><mi>ℒ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">{</mo><mfrac><mn>1</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>m</mi></msup></mfrac><mo stretchy="true" form="postfix">}</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><msup><mi>t</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msup><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>!</mi></mrow></mfrac><msup><mi>e</mi><mrow><mi>a</mi><mi>t</mi></mrow></msup><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msup><mi>ℒ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">{</mo><mfrac><mrow><mi>s</mi><mo>−</mo><mi>a</mi></mrow><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo stretchy="true" form="postfix">}</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msup><mi>e</mi><mrow><mi>a</mi><mi>t</mi></mrow></msup><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msup><mi>ℒ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">{</mo><mfrac><mi>b</mi><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo stretchy="true" form="postfix">}</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msup><mi>e</mi><mrow><mi>a</mi><mi>t</mi></mrow></msup><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\mathcal{L}^{-1}\left\{\frac{1}{s-a}\right\}&amp;=e^{at},\\
+\mathcal{L}^{-1}\left\{\frac{1}{(s-a)^m}\right\}&amp;=\frac{t^{m-1}}{(m-1)!}e^{at},\\
+\mathcal{L}^{-1}\left\{\frac{s-a}{(s-a)^2+b^2}\right\}&amp;=e^{at}\cos(bt),\\
+\mathcal{L}^{-1}\left\{\frac{b}{(s-a)^2+b^2}\right\}&amp;=e^{at}\sin(bt).
+\end{aligned}</annotation></semantics></math></span> The corresponding forward
+transforms converge for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Re</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">\operatorname{Re}(s)&gt;a</annotation></semantics></math>.
+The factorial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>!</mi></mrow><annotation encoding="application/x-tex">(m-1)!</annotation></semantics></math>
+is essential for repeated linear factors.</p>
+<p><strong>Problem.</strong> Find the inverse Laplace transform of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>4</mn><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">Y(s)=\frac{4}{(s+1)(s+3)}</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Set
+<span class="equation" id="equation-73" tabindex="0" role="group" aria-label="Displayed equation 73 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mi>A</mi><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mfrac><mi>B</mi><mrow><mi>s</mi><mo>+</mo><mn>3</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">Y(s)=\frac{A}{s+1}+\frac{B}{s+3}.</annotation></semantics></math></span>
+Clearing denominators gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>=</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">4=A(s+3)+B(s+1)</annotation></semantics></math>.
+At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">s=-1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">A=2</annotation></semantics></math>;
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>−</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">s=-3</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">B=-2</annotation></semantics></math>.
+Therefore,
+<span class="equation" id="equation-74" tabindex="0" role="group" aria-label="Displayed equation 74 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>2</mn><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>−</mo><mfrac><mn>2</mn><mrow><mi>s</mi><mo>+</mo><mn>3</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">Y(s)=\frac{2}{s+1}-\frac{2}{s+3}.</annotation></semantics></math></span>
+Applying the inverse Laplace transform term by term gives
+<span class="equation" id="equation-75" tabindex="0" role="group" aria-label="Displayed equation 75 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><mo>−</mo><mn>2</mn><msup><mi>e</mi><mrow><mi>−</mi><mn>3</mn><mi>t</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">y(t)=2e^{-t}-2e^{-3t}.</annotation></semantics></math></span></p>
+<p><strong>Problem.</strong> Find the inverse Laplace transform of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>2</mn><mi>s</mi><mo>+</mo><mn>5</mn></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">Y(s)=\frac{2s+5}{(s+1)^3}</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> The complete form is
+<span class="equation" id="equation-76" tabindex="0" role="group" aria-label="Displayed equation 76 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mi>A</mi><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mfrac><mi>B</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mo>+</mo><mfrac><mi>C</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">Y(s)=\frac{A}{s+1}+\frac{B}{(s+1)^2}+\frac{C}{(s+1)^3}.</annotation></semantics></math></span>
+After clearing denominators,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>s</mi><mo>+</mo><mn>5</mn><mo>=</mo><mi>A</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">2s+5=A(s+1)^2+B(s+1)+C</annotation></semantics></math>.
+Since the coefficient of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>s</mi><mn>2</mn></msup><annotation encoding="application/x-tex">s^2</annotation></semantics></math>
+on the left is zero, we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A=0</annotation></semantics></math>.
+We are left with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>s</mi><mo>+</mo><mn>5</mn><mo>=</mo><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">2s+5=B(s+1)+C</annotation></semantics></math>.
+Comparing coefficients gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">B=2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>+</mo><mi>C</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">B+C=5</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">C=3</annotation></semantics></math>.
+Hence,
+<span class="equation" id="equation-77" tabindex="0" role="group" aria-label="Displayed equation 77 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>2</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mo>+</mo><mfrac><mn>3</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">Y(s)=\frac{2}{(s+1)^2}+\frac{3}{(s+1)^3}.</annotation></semantics></math></span>
+Now apply the inverse Laplace transform to each term:
+<span class="equation" id="equation-78" tabindex="0" role="group" aria-label="Displayed equation 78 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>2</mn><mi>t</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><mo>+</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><msup><mi>t</mi><mn>2</mn></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+y(t)&amp;=2te^{-t}+\frac{3}{2}t^2e^{-t}.
+\end{aligned}</annotation></semantics></math></span> Notice that the inverse
+transform of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">1/(s+1)^3</annotation></semantics></math>
+includes division by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>!</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2!=2</annotation></semantics></math>.</p>
+<p><strong>Problem.</strong> Find the inverse Laplace transform of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>2</mn><mi>s</mi><mo>+</mo><mn>1</mn></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>s</mi><mo>+</mo><mn>13</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">Y(s)=\frac{2s+1}{s^2+4s+13}</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Complete the square in the denominator and
+rewrite the numerator in terms of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">s+2</annotation></semantics></math>:
+<span class="equation" id="equation-79" tabindex="0" role="group" aria-label="Displayed equation 79 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>s</mi><mo>+</mo><mn>13</mn></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>9</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mn>2</mn><mi>s</mi><mo>+</mo><mn>1</mn></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>3</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+s^2+4s+13&amp;=(s+2)^2+9,\\
+2s+1&amp;=2(s+2)-3.
+\end{aligned}</annotation></semantics></math></span> Then
+<span class="equation" id="equation-80" tabindex="0" role="group" aria-label="Displayed equation 80 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>9</mn></mrow></mfrac><mo>−</mo><mfrac><mn>3</mn><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>9</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">Y(s)=\frac{2(s+2)}{(s+2)^2+9}-\frac{3}{(s+2)^2+9}.</annotation></semantics></math></span>
+The first fraction corresponds to a cosine and the second to a sine,
+with the exponential shift
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><annotation encoding="application/x-tex">e^{-2t}</annotation></semantics></math>.
+Therefore,
+<span class="equation" id="equation-81" tabindex="0" role="group" aria-label="Displayed equation 81 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">y(t)=2e^{-2t}\cos(3t)-e^{-2t}\sin(3t).</annotation></semantics></math></span></p>
+<p><strong>Problem.</strong> Find the inverse Laplace transform of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">Y(s)=\frac{1}{s(s^2+4)}</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Construct the decomposition
+<span class="equation" id="equation-82" tabindex="0" role="group" aria-label="Displayed equation 82 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mi>A</mi><mi>s</mi></mfrac><mo>+</mo><mfrac><mrow><mi>B</mi><mi>s</mi><mo>+</mo><mi>C</mi></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">Y(s)=\frac{A}{s}+\frac{Bs+C}{s^2+4}.</annotation></semantics></math></span>
+Clear denominators:
+<span class="equation" id="equation-83" tabindex="0" role="group" aria-label="Displayed equation 83 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>=</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mi>s</mi><mo>+</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>s</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi><mi>s</mi><mo>+</mo><mn>4</mn><mi>A</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">1=A(s^2+4)+(Bs+C)s=(A+B)s^2+Cs+4A.</annotation></semantics></math></span>
+Matching coefficients gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">A=1/4</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">B=-1/4</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C=0</annotation></semantics></math>.
+Hence,
+<span class="equation" id="equation-84" tabindex="0" role="group" aria-label="Displayed equation 84 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>s</mi></mrow></mfrac><mo>−</mo><mfrac><mi>s</mi><mrow><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">Y(s)=\frac{1}{4s}-\frac{s}{4(s^2+4)}.</annotation></semantics></math></span>
+Inverting both terms gives
+<span class="equation" id="equation-85" tabindex="0" role="group" aria-label="Displayed equation 85 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">y(t)=\frac14-\frac14\cos(2t).</annotation></semantics></math></span></p>
+</main>
+</div>
+</body>
+</html>

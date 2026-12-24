@@ -19,3 +19,7 @@ nav: false
 - [Integration — Notes and Worked Examples (HTML)]({{ '/assets/html/math-3304/Integration_Techniques.html' | relative_url }})
 - Practice Problems — Coming soon
 - Solutions — Coming soon
+
+## Partial Fractions
+
+- [Partial Fractions — Notes and Worked Examples (HTML)]({{ '/assets/html/math-3304/Partial_Fractions_Notes.html' | relative_url }})
