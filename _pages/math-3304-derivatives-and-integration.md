@@ -16,6 +16,6 @@ nav: false
 
 ## Integration
 
-- Notes and Worked Examples — Coming soon
+- [Integration — Notes and Worked Examples (HTML)]({{ '/assets/html/math-3304/Integration_Techniques.html' | relative_url }})
 - Practice Problems — Coming soon
 - Solutions — Coming soon

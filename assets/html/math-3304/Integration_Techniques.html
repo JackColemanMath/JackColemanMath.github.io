@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Jack Coleman">
+  <meta name="description" content="Math 3304 supplementary integration notes and worked examples.">
+  <title>Integration Techniques | Math 3304</title>
+  <style> 
+    :root { color-scheme: light; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.65; color: #202124; background: #ffffff; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-size: 1rem; }
+    .page { max-width: 53rem; margin-inline: auto; padding: 2rem clamp(1rem, 4vw, 2.5rem) 3rem; overflow-wrap: break-word; }
+    .skip-link { position: absolute; top: 0.5rem; left: 0.5rem; padding: 0.6rem 1rem; background: #ffffff; border: 2px solid currentColor; transform: translateY(-200%); z-index: 10; }
+    .skip-link:focus { transform: none; }
+    a { color: #174d8e; text-decoration: underline; text-underline-offset: 0.18em; }
+    a:visited { color: #553584; }
+    a:focus-visible, [tabindex]:focus-visible { outline: 3px solid #8d4900; outline-offset: 3px; }
+    h1, h2, h3 { line-height: 1.25; color: #202124; }
+    h1 { font-size: clamp(1.75rem, 5vw, 2.4rem); margin: 0 0 0.65rem; }
+    h2 { font-size: 1.5rem; margin: 2.3rem 0 0.65rem; scroll-margin-top: 1rem; }
+    h3 { font-size: 1.18rem; margin: 1.6rem 0 0.55rem; scroll-margin-top: 1rem; }
+    p { margin: 0.85rem 0; }
+    .document-header { border-bottom: 1px solid #9ca3af; padding-bottom: 1.1rem; margin-bottom: 1.25rem; }
+    .course, .subtitle { font-size: 1.05rem; margin: 0.3rem 0; }
+    .author { margin: 1rem 0 0; }
+    .supplementary { border-left: 4px solid #4b5563; background: #f3f4f6; padding: 0.8rem 1rem; }
+    nav { border: 1px solid #9ca3af; border-radius: 0.3rem; padding: 0.9rem 1.25rem; margin-block: 1.5rem 2rem; background: #f7f8fa; }
+    nav h2 { margin: 0 0 0.5rem; font-size: 1.25rem; }
+    ul, ol { padding-inline-start: 1.5rem; }
+    nav ul { margin: 0.35rem 0; }
+    nav li { margin: 0.2rem 0; }
+    nav a { display: inline; }
+    .equation { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0.2rem; margin: 0.5rem 0; }
+    math { font-size: 1.08em; overflow-wrap: normal; }
+    .equation > math { display: block; width: max-content; margin-inline: auto; }
+    annotation { display: none; }
+    @media (max-width: 480px) {
+      .page { padding-block-start: 1.25rem; }
+      nav { padding-inline: 0.85rem; }
+    }
+    @media print {
+      .page { max-width: none; padding: 0; }
+      .skip-link, nav { display: none; }
+      body { font-size: 11pt; color: #000; }
+      h2, h3 { break-after: avoid; }
+      p { orphans: 3; widows: 3; }
+      .equation { break-inside: avoid; overflow: visible; }
+      .supplementary { background: transparent; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="page">
+
+<header class="document-header">
+  <h1>Integration Techniques</h1>
+  <p class="course">Math 3304: Elementary Differential Equations</p>
+  <p class="subtitle">Integration Recap</p>
+  <p class="author">Jack Coleman<br>Missouri University of Science and Technology</p>
+</header>
+
+<p class="supplementary"><strong>Supplementary material.</strong> All material in these notes
+has been independently prepared and is supplementary to the course
+material provided on Canvas. These notes are intended to support, not
+replace, the official course materials.</p>
+<nav aria-labelledby="contents-heading">
+<h2 id="contents-heading">Contents</h2>
+<ul>
+<li><a href="#learning-objectives" id="toc-learning-objectives">Learning
+objectives</a></li>
+<li><a href="#antiderivatives-and-integral-notation"
+id="toc-antiderivatives-and-integral-notation">1. Antiderivatives and
+integral notation</a></li>
+<li><a href="#fundamental-integration-rules"
+id="toc-fundamental-integration-rules">2. Fundamental integration
+rules</a>
+<ul>
+<li><a href="#linearity-and-the-power-rule"
+id="toc-linearity-and-the-power-rule">Linearity and the power
+rule</a></li>
+</ul></li>
+<li><a href="#exponential-and-trigonometric-integrals"
+id="toc-exponential-and-trigonometric-integrals">3. Exponential and
+trigonometric integrals</a></li>
+<li><a href="#integration-by-substitution"
+id="toc-integration-by-substitution">4. Integration by substitution</a>
+<ul>
+<li><a href="#method" id="toc-method">Method</a></li>
+</ul></li>
+<li><a href="#integration-by-parts" id="toc-integration-by-parts">5.
+Integration by parts</a>
+<ul>
+<li><a href="#method-1" id="toc-method-1">Method</a></li>
+</ul></li>
+<li><a href="#additional-useful-integration-forms"
+id="toc-additional-useful-integration-forms">6. Additional useful
+integration forms</a>
+<ul>
+<li><a href="#trigonometric-identities"
+id="toc-trigonometric-identities">Trigonometric identities</a></li>
+<li><a href="#inverse-trigonometric-forms"
+id="toc-inverse-trigonometric-forms">Inverse trigonometric
+forms</a></li>
+<li><a href="#rational-functions" id="toc-rational-functions">Rational
+functions</a></li>
+</ul></li>
+<li><a
+href="#definite-integrals-and-the-fundamental-theorem-of-calculus"
+id="toc-definite-integrals-and-the-fundamental-theorem-of-calculus">7.
+Definite integrals and the Fundamental Theorem of Calculus</a></li>
+<li><a href="#improper-integrals" id="toc-improper-integrals">8.
+Improper integrals</a></li>
+<li><a href="#applications-to-differential-equations"
+id="toc-applications-to-differential-equations">9. Applications to
+differential equations</a></li>
+<li><a href="#choosing-an-integration-technique"
+id="toc-choosing-an-integration-technique">10. Choosing an integration
+technique</a></li>
+</ul>
+</nav>
+<main id="main-content" tabindex="-1">
+<h2 class="unnumbered" id="learning-objectives">Learning objectives</h2>
+<p>By the end of these notes, you should be able to:</p>
+<ul>
+<li><p>Interpret indefinite and definite integrals, and distinguish
+between them.</p></li>
+<li><p>Apply the fundamental integration formulas, including
+logarithmic, exponential and trigonometric forms.</p></li>
+<li><p>Recognize when to use substitution or integration by
+parts.</p></li>
+<li><p>Evaluate definite integrals using the Fundamental Theorem of
+Calculus.</p></li>
+<li><p>Recognize common rational and trigonometric integrals, and
+evaluate basic improper integrals.</p></li>
+<li><p>Apply integration to separable and first-order linear
+differential equations.</p></li>
+</ul>
+<h2 class="unnumbered" id="antiderivatives-and-integral-notation">1.
+Antiderivatives and integral notation</h2>
+<p>In the differentiation notes we looked at finding the derivative of a
+given function. Now we want to do the reverse: given the derivative, can
+we find the original function? A function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+is an antiderivative of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+on an interval if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F&#39;(x)=f(x)</annotation></semantics></math>
+throughout that interval. An indefinite integral denotes the family of
+antiderivatives:
+<span class="equation" id="equation-1" tabindex="0" role="group" aria-label="Displayed equation 1 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>C</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\int f(x)\,dx=F(x)+C,</annotation></semantics></math></span>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+is an arbitrary constant. The expression
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math>
+is the integrand, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math>
+indicates the variable of integration. The constant is necessary because
+differentiating any constant gives zero.</p>
+<p>A definite integral,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_a^b f(x)\,dx</annotation></semantics></math>,
+has limits of integration
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>.
+For a continuous function it gives the signed area between the graph and
+the horizontal axis, counting area below the axis negatively. Its value
+is a number, and no arbitrary constant is added.</p>
+<p><strong>Problem.</strong> Find
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int 6x^2\,dx</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Since the derivative of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">2x^3</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">6x^2</annotation></semantics></math>,
+the integral is
+<span class="equation" id="equation-2" tabindex="0" role="group" aria-label="Displayed equation 2 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mi>C</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\int 6x^2\,dx=2x^3+C.</annotation></semantics></math></span>
+To check our answer, we can differentiate it:
+<span class="equation" id="equation-3" tabindex="0" role="group" aria-label="Displayed equation 3 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{d}{dx}(2x^3+C)=6x^2.</annotation></semantics></math></span>
+In Math 3304, integration will be one of our main tools for solving
+differential equations. Differentiating your answer is a useful way to
+check that you have integrated correctly.</p>
+<h2 class="unnumbered" id="fundamental-integration-rules">2. Fundamental
+integration rules</h2>
+<h3 class="unnumbered" id="linearity-and-the-power-rule">Linearity and
+the power rule</h3>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+is constant, the integral of a sum or difference can be evaluated term
+by term:
+<span class="equation" id="equation-4" tabindex="0" role="group" aria-label="Displayed equation 4 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>±</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo>∫</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>±</mo><mo>∫</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mi>c</mi><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>c</mi><mo>∫</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\int [f(x)\pm g(x)]\,dx&amp;=\int f(x)\,dx\pm\int g(x)\,dx,\\
+\int cf(x)\,dx&amp;=c\int f(x)\,dx.
+\end{aligned}</annotation></semantics></math></span> When combining indefinite
+integrals, combine their arbitrary constants into a single
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>.</p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≠</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">n\ne-1</annotation></semantics></math>,
+on an interval where the power is defined and differentiable,
+<span class="equation" id="equation-5" tabindex="0" role="group" aria-label="Displayed equation 5 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><msup><mi>x</mi><mi>n</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><msup><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mi>C</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\int x^n\,dx=\frac{x^{n+1}}{n+1}+C.</annotation></semantics></math></span>
+Notice that if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">n=-1</annotation></semantics></math>,
+we would be dividing by zero in the Power rule. This is the case where
+we need to use the logarithm:
+<span class="equation" id="equation-6" tabindex="0" role="group" aria-label="Displayed equation 6 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mi>C</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>x</mi><mo>≠</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\int\frac{1}{x}\,dx=\ln|x|+C,\qquad x\ne0.</annotation></semantics></math></span>
+Each antiderivative is understood on a connected interval in its
+domain.</p>
+<p><strong>Problem.</strong> Evaluate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><msup><mi>x</mi><mn>4</mn></msup><mo>−</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>4</mn><msup><mi>x</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int (5x^4-6x+4x^{-2}+3)\,dx</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Integrate each term using the power rule:
+<span class="equation" id="equation-7" tabindex="0" role="group" aria-label="Displayed equation 7 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><msup><mi>x</mi><mn>4</mn></msup><mo>−</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>4</mn><msup><mi>x</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msup><mi>x</mi><mn>5</mn></msup><mo>−</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><msup><mi>x</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><mi>C</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msup><mi>x</mi><mn>5</mn></msup><mo>−</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mfrac><mn>4</mn><mi>x</mi></mfrac><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><mi>C</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\int (5x^4-6x+4x^{-2}+3)\,dx
+&amp;=x^5-3x^2-4x^{-1}+3x+C\\
+&amp;=x^5-3x^2-\frac{4}{x}+3x+C.
+\end{aligned}</annotation></semantics></math></span> This result holds on
+intervals that exclude zero.</p>
+<p><strong>Problem.</strong> Evaluate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msqrt><mi>x</mi></msqrt><mo>+</mo><mn>3</mn><mi>/</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int (2\sqrt{x}+3/x)\,dx</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x&gt;0</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Rewrite the radical as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">x^{1/2}</annotation></semantics></math>
+and use the logarithmic rule for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">1/x</annotation></semantics></math>:
+<span class="equation" id="equation-8" tabindex="0" role="group" aria-label="Displayed equation 8 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msup><mi>x</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mo>+</mo><mn>3</mn><msup><mi>x</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><msup><mi>x</mi><mrow><mn>3</mn><mi>/</mi><mn>2</mn></mrow></msup><mo>+</mo><mn>3</mn><mo>ln</mo><mi>x</mi><mo>+</mo><mi>C</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\int (2x^{1/2}+3x^{-1})\,dx
+&amp;=\frac{4}{3}x^{3/2}+3\ln x+C.
+\end{aligned}</annotation></semantics></math></span></p>
+<h2 class="unnumbered" id="exponential-and-trigonometric-integrals">3.
+Exponential and trigonometric integrals</h2>
+<p>For a nonzero constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+and any constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>,
+<span class="equation" id="equation-9" tabindex="0" role="group" aria-label="Displayed equation 9 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><msup><mi>e</mi><mrow><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>1</mn><mi>a</mi></mfrac><msup><mi>e</mi><mrow><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow></msup><mo>+</mo><mi>C</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>−</mi><mfrac><mn>1</mn><mi>a</mi></mfrac><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>C</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>1</mn><mi>a</mi></mfrac><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>C</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\int e^{ax+b}\,dx&amp;=\frac{1}{a}e^{ax+b}+C,\\
+\int \sin(ax+b)\,dx&amp;=-\frac{1}{a}\cos(ax+b)+C,\\
+\int \cos(ax+b)\,dx&amp;=\frac{1}{a}\sin(ax+b)+C.
+\end{aligned}</annotation></semantics></math></span> For a positive base
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b\ne1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><msup><mi>b</mi><mi>x</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msup><mi>b</mi><mi>x</mi></msup><mi>/</mi><mo>ln</mo><mi>b</mi><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\int b^x\,dx=b^x/\ln b+C</annotation></semantics></math>.
+Other useful trigonometric formulas are
+<span class="equation" id="equation-10" tabindex="0" role="group" aria-label="Displayed equation 10 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><msup><mo>sec</mo><mn>2</mn></msup><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo>tan</mo><mi>x</mi><mo>+</mo><mi>C</mi><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right"><mo>∫</mo><msup><mo>csc</mo><mn>2</mn></msup><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>−</mi><mo>cot</mo><mi>x</mi><mo>+</mo><mi>C</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mo>sec</mo><mi>x</mi><mo>tan</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo>sec</mo><mi>x</mi><mo>+</mo><mi>C</mi><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mo>csc</mo><mi>x</mi><mo>cot</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>−</mi><mo>csc</mo><mi>x</mi><mo>+</mo><mi>C</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\int\sec^2 x\,dx&amp;=\tan x+C, &amp;
+\int\csc^2 x\,dx&amp;=-\cot x+C,\\
+\int\sec x\tan x\,dx&amp;=\sec x+C, &amp;
+\int\csc x\cot x\,dx&amp;=-\csc x+C.
+\end{aligned}</annotation></semantics></math></span> The factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">1/a</annotation></semantics></math>
+in the first three formulas compensates for the inner derivative
+produced by the chain rule.</p>
+<p><strong>Problem.</strong> Evaluate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>4</mn><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><mo>+</mo><mn>6</mn><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>2</mn><mo>sin</mo><mi>t</mi><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\int [4e^{-2t}+6\cos(3t)-2\sin t]\,dt</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Integrate the terms separately,
+remembering the constant factors:
+<span class="equation" id="equation-11" tabindex="0" role="group" aria-label="Displayed equation 11 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>4</mn><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><mo>+</mo><mn>6</mn><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>2</mn><mo>sin</mo><mi>t</mi><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>−</mi><mn>2</mn><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><mo>+</mo><mn>2</mn><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>2</mn><mo>cos</mo><mi>t</mi><mo>+</mo><mi>C</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\int [4e^{-2t}+6\cos(3t)-2\sin t]\,dt
+&amp;=-2e^{-2t}+2\sin(3t)+2\cos t+C.
+\end{aligned}</annotation></semantics></math></span></p>
+<h2 class="unnumbered" id="integration-by-substitution">4. Integration
+by substitution</h2>
+<p>Substitution (often called
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>-substitution)
+is the reverse of the Chain rule. Recall that if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=f(g(x))</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>′</mi><mo>=</mo><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>g</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y&#39;=f&#39;(g(x))g&#39;(x)</annotation></semantics></math>.
+If we let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">u=g(x)</annotation></semantics></math>,
+then
+<span class="equation" id="equation-12" tabindex="0" role="group" aria-label="Displayed equation 12 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mi>g</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>d</mi><mi>u</mi><mo>=</mo><mi>g</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{du}{dx}=g&#39;(x),\qquad du=g&#39;(x)\,dx.</annotation></semantics></math></span>
+Hence,
+<span class="equation" id="equation-13" tabindex="0" role="group" aria-label="Displayed equation 13 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>g</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mo>∫</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\int f(g(x))g&#39;(x)\,dx=\int f(u)\,du.</annotation></semantics></math></span>
+The objective is to choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+so that the entire integrand, including the differential, can be
+expressed in terms of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>.</p>
+<h3 class="unnumbered" id="method">Method</h3>
+<ol>
+<li><p>Identify an inner expression and set it equal to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>.</p></li>
+<li><p>Differentiate to obtain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">du</annotation></semantics></math>
+and match the remaining factors, adjusting constants if needed.</p></li>
+<li><p>Rewrite the integral entirely in the new variable.</p></li>
+<li><p>Integrate and substitute back into the original variable for an
+indefinite integral.</p></li>
+</ol>
+<p><strong>Problem.</strong> Evaluate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>x</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>4</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int x(1+x^2)^4\,dx</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> First, look at the inner function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1+x^2</annotation></semantics></math>.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">u=1+x^2</annotation></semantics></math>.
+Then,
+<span class="equation" id="equation-14" tabindex="0" role="group" aria-label="Displayed equation 14 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>2</mn><mi>x</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>d</mi><mi>u</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>2</mn><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>d</mi><mi>u</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\frac{du}{dx}&amp;=2x,\\
+du&amp;=2x\,dx,\\
+x\,dx&amp;=\frac{1}{2}du.
+\end{aligned}</annotation></semantics></math></span> Now replace
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>4</mn></msup><annotation encoding="application/x-tex">(1+x^2)^4</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mn>4</mn></msup><annotation encoding="application/x-tex">u^4</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">x\,dx</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">\frac12du</annotation></semantics></math>.
+We obtain
+<span class="equation" id="equation-15" tabindex="0" role="group" aria-label="Displayed equation 15 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mi>x</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>4</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>∫</mo><msup><mi>u</mi><mn>4</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><msup><mi>u</mi><mn>5</mn></msup><mn>10</mn></mfrac><mo>+</mo><mi>C</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>5</mn></msup><mn>10</mn></mfrac><mo>+</mo><mi>C</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\int x(1+x^2)^4\,dx
+&amp;=\frac12\int u^4\,du\\
+&amp;=\frac{u^5}{10}+C\\
+&amp;=\frac{(1+x^2)^5}{10}+C.
+\end{aligned}</annotation></semantics></math></span></p>
+<p><strong>Problem.</strong> Evaluate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mfrac><mrow><mn>6</mn><mi>x</mi></mrow><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int \frac{6x}{3x^2-4}\,dx</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">u=3x^2-4</annotation></semantics></math>
+because its derivative is the numerator. Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mn>6</mn><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">du=6x\,dx</annotation></semantics></math>,
+<span class="equation" id="equation-16" tabindex="0" role="group" aria-label="Displayed equation 16 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mfrac><mrow><mn>6</mn><mi>x</mi></mrow><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo>∫</mo><mfrac><mn>1</mn><mi>u</mi></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>u</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mi>C</mi><mo>=</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">|</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mi>C</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\int\frac{6x}{3x^2-4}\,dx
+&amp;=\int\frac{1}{u}\,du\\
+&amp;=\ln|u|+C=\ln|3x^2-4|+C.
+\end{aligned}</annotation></semantics></math></span> The result is valid on
+intervals where the denominator is nonzero.</p>
+<p><strong>Problem.</strong> Evaluate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>x</mi><msup><mi>e</mi><mrow><mi>−</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int xe^{-x^2}\,dx</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>−</mi><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">u=-x^2</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mi>−</mi><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">\frac{du}{dx}=-2x</annotation></semantics></math>,
+which gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mi>−</mi><mn>2</mn><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">du=-2x\,dx</annotation></semantics></math>.
+In our original integral we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">x\,dx</annotation></semantics></math>,
+not
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">-2x\,dx</annotation></semantics></math>.
+Therefore,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>−</mi><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">x\,dx=-\frac12du</annotation></semantics></math>.
+Substituting gives
+<span class="equation" id="equation-17" tabindex="0" role="group" aria-label="Displayed equation 17 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mi>x</mi><msup><mi>e</mi><mrow><mi>−</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>−</mi><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>∫</mo><msup><mi>e</mi><mi>u</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>−</mi><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>e</mi><mrow><mi>−</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mo>+</mo><mi>C</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\int xe^{-x^2}\,dx&amp;=-\frac12\int e^u\,du\\
+&amp;=-\frac12e^{-x^2}+C.
+\end{aligned}</annotation></semantics></math></span></p>
+<p><strong>Problem.</strong> Evaluate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mo>sin</mo><mi>x</mi><msup><mo>cos</mo><mn>3</mn></msup><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int \sin x\cos^3 x\,dx</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mo>cos</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">u=\cos x</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mi>−</mi><mo>sin</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">du=-\sin x\,dx</annotation></semantics></math>,
+and
+<span class="equation" id="equation-18" tabindex="0" role="group" aria-label="Displayed equation 18 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mo>sin</mo><mi>x</mi><msup><mo>cos</mo><mn>3</mn></msup><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>−</mi><mo>∫</mo><msup><mi>u</mi><mn>3</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>−</mi><mfrac><mrow><msup><mo>cos</mo><mn>4</mn></msup><mi>x</mi></mrow><mn>4</mn></mfrac><mo>+</mo><mi>C</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\int \sin x\cos^3 x\,dx&amp;=-\int u^3\,du\\
+&amp;=-\frac{\cos^4 x}{4}+C.
+\end{aligned}</annotation></semantics></math></span></p>
+<h2 class="unnumbered" id="integration-by-parts">5. Integration by
+parts</h2>
+<p>Integration by parts is the reverse of the Product rule. Recall that
+for two differentiable functions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>,
+<span class="equation" id="equation-19" tabindex="0" role="group" aria-label="Displayed equation 19 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>u</mi><mfrac><mrow><mi>d</mi><mi>v</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>+</mo><mi>v</mi><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{d}{dx}(uv)=u\frac{dv}{dx}+v\frac{du}{dx}.</annotation></semantics></math></span>
+Integrating both sides and rearranging gives
+<span class="equation" id="equation-20" tabindex="0" role="group" aria-label="Displayed equation 20 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>u</mi><mi>v</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo>∫</mo><mi>u</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>v</mi><mo>+</mo><mo>∫</mo><mi>v</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mi>u</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>v</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>u</mi><mi>v</mi><mo>−</mo><mo>∫</mo><mi>v</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+uv&amp;=\int u\,dv+\int v\,du,\\
+\int u\,dv&amp;=uv-\int v\,du.
+\end{aligned}</annotation></semantics></math></span> This last formula is the
+one we need to remember. When using Integration by parts, we have to
+make two choices: what we want to differentiate
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>)
+and what we want to integrate
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">dv</annotation></semantics></math>).
+We usually choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+so that it becomes simpler when differentiated. We also need to be able
+to integrate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">dv</annotation></semantics></math>.
+A common heuristic for choosing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+is LIATE: logarithmic, inverse trigonometric, algebraic, trigonometric,
+exponential. This is a guideline, not a theorem.</p>
+<h3 class="unnumbered" id="method-1">Method</h3>
+<ol>
+<li><p>Choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">dv</annotation></semantics></math>
+so their product is the original integrand including
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math>.</p></li>
+<li><p>Compute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">du</annotation></semantics></math>
+by differentiating
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+and compute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+by integrating
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">dv</annotation></semantics></math>.</p></li>
+<li><p>Substitute into
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>v</mi><mo>−</mo><mo>∫</mo><mi>v</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">uv-\int v\,du</annotation></semantics></math>.</p></li>
+<li><p>Evaluate the remaining integral, repeating the method if
+necessary.</p></li>
+</ol>
+<p><strong>Problem.</strong> Evaluate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>x</mi><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int xe^{2x}\,dx</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> First, decide which function to
+differentiate and which to integrate. Since differentiating
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>,
+take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">u=x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>v</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dv=e^{2x}\,dx</annotation></semantics></math>.
+Then,
+<span class="equation" id="equation-21" tabindex="0" role="group" aria-label="Displayed equation 21 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>u</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>x</mi><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right"><mi>d</mi><mi>v</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>d</mi><mi>u</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>d</mi><mi>x</mi><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right"><mi>v</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+u&amp;=x, &amp; dv&amp;=e^{2x}\,dx,\\
+du&amp;=dx, &amp; v&amp;=\frac12e^{2x}.
+\end{aligned}</annotation></semantics></math></span> Now we apply Integration
+by parts using
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>u</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>v</mi><mo>=</mo><mi>u</mi><mi>v</mi><mo>−</mo><mo>∫</mo><mi>v</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">\int u\,dv=uv-\int v\,du</annotation></semantics></math>:
+<span class="equation" id="equation-22" tabindex="0" role="group" aria-label="Displayed equation 22 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mi>x</mi><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mi>x</mi><mn>2</mn></mfrac><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>∫</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mi>x</mi><mn>2</mn></mfrac><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>−</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>+</mo><mi>C</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\int xe^{2x}\,dx&amp;=\frac{x}{2}e^{2x}-\frac12\int e^{2x}\,dx\\
+&amp;=\frac{x}{2}e^{2x}-\frac14e^{2x}+C.
+\end{aligned}</annotation></semantics></math></span></p>
+<p><strong>Problem.</strong> Evaluate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><msup><mi>x</mi><mn>2</mn></msup><msup><mi>e</mi><mi>x</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int x^2e^x\,dx</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> First choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">u=x^2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>v</mi><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dv=e^x\,dx</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mn>2</mn><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">du=2x\,dx</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">v=e^x</annotation></semantics></math>,
+giving
+<span class="equation" id="equation-23" tabindex="0" role="group" aria-label="Displayed equation 23 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><msup><mi>x</mi><mn>2</mn></msup><msup><mi>e</mi><mi>x</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><msup><mi>e</mi><mi>x</mi></msup><mo>−</mo><mn>2</mn><mo>∫</mo><mi>x</mi><msup><mi>e</mi><mi>x</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\int x^2e^x\,dx=x^2e^x-2\int xe^x\,dx.</annotation></semantics></math></span>
+For the remaining integral, choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">u=x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>v</mi><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dv=e^x\,dx</annotation></semantics></math>.
+This gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>x</mi><msup><mi>e</mi><mi>x</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>x</mi><msup><mi>e</mi><mi>x</mi></msup><mo>−</mo><msup><mi>e</mi><mi>x</mi></msup><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\int xe^x\,dx=xe^x-e^x+C</annotation></semantics></math>.
+Combining constants,
+<span class="equation" id="equation-24" tabindex="0" role="group" aria-label="Displayed equation 24 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><msup><mi>x</mi><mn>2</mn></msup><msup><mi>e</mi><mi>x</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>C</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\int x^2e^x\,dx=e^x(x^2-2x+2)+C.</annotation></semantics></math></span></p>
+<p><strong>Problem.</strong> Evaluate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mo>ln</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int\ln x\,dx</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x&gt;0</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Although the integrand is a single
+function, we may write it as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mi>x</mi><mo>⋅</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\ln x\cdot1</annotation></semantics></math>.
+Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mo>ln</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">u=\ln x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>v</mi><mo>=</mo><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dv=dx</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mi>d</mi><mi>x</mi><mi>/</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">du=dx/x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">v=x</annotation></semantics></math>.
+Hence,
+<span class="equation" id="equation-25" tabindex="0" role="group" aria-label="Displayed equation 25 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mo>ln</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>x</mi><mo>ln</mo><mi>x</mi><mo>−</mo><mo>∫</mo><mi>x</mi><mfrac><mn>1</mn><mi>x</mi></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>x</mi><mo>ln</mo><mi>x</mi><mo>−</mo><mi>x</mi><mo>+</mo><mi>C</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\int\ln x\,dx&amp;=x\ln x-\int x\frac{1}{x}\,dx\\
+&amp;=x\ln x-x+C.
+\end{aligned}</annotation></semantics></math></span></p>
+<p><strong>Problem.</strong> Evaluate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>cos</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int e^{2x}\cos x\,dx</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> In this problem, neither function
+disappears when differentiated. We will apply Integration by parts twice
+and then solve for the original integral. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+denote antiderivatives of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>cos</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">e^{2x}\cos x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>sin</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">e^{2x}\sin x</annotation></semantics></math>,
+respectively.</p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>,
+take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mo>cos</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">u=\cos x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>v</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dv=e^{2x}\,dx</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mi>−</mi><mo>sin</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">du=-\sin x\,dx</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow><annotation encoding="application/x-tex">v=\frac12e^{2x}</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>,
+take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mo>sin</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">u=\sin x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>v</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dv=e^{2x}\,dx</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mo>cos</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">du=\cos x\,dx</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow><annotation encoding="application/x-tex">v=\frac12e^{2x}</annotation></semantics></math>.
+Applying the formula twice gives, up to additive constants,
+<span class="equation" id="equation-26" tabindex="0" role="group" aria-label="Displayed equation 26 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>I</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>cos</mo><mi>x</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>J</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>J</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>sin</mo><mi>x</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>I</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+I&amp;=\frac12e^{2x}\cos x+\frac12J,\\
+J&amp;=\frac12e^{2x}\sin x-\frac12I.
+\end{aligned}</annotation></semantics></math></span> Substitute the second
+equation into the first and collect the terms involving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>:
+<span class="equation" id="equation-27" tabindex="0" role="group" aria-label="Displayed equation 27 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>I</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>cos</mo><mi>x</mi><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>sin</mo><mi>x</mi><mo>−</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mi>I</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mn>5</mn><mn>4</mn></mfrac><mi>I</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>cos</mo><mi>x</mi><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>sin</mo><mi>x</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+I&amp;=\frac12e^{2x}\cos x+\frac14e^{2x}\sin x-\frac14I,\\
+\frac54I&amp;=\frac12e^{2x}\cos x+\frac14e^{2x}\sin x.
+\end{aligned}</annotation></semantics></math></span> Therefore,
+<span class="equation" id="equation-28" tabindex="0" role="group" aria-label="Displayed equation 28 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>cos</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mn>5</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>cos</mo><mi>x</mi><mo>+</mo><mo>sin</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>C</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\int e^{2x}\cos x\,dx=\frac{e^{2x}}{5}(2\cos x+\sin x)+C.</annotation></semantics></math></span>
+The corresponding useful formulas, for real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a^2+b^2&gt;0</annotation></semantics></math>,
+are
+<span class="equation" id="equation-29" tabindex="0" role="group" aria-label="Displayed equation 29 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><msup><mi>e</mi><mrow><mi>a</mi><mi>x</mi></mrow></msup><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><msup><mi>e</mi><mrow><mi>a</mi><mi>x</mi></mrow></msup><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>b</mi><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mi>C</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><msup><mi>e</mi><mrow><mi>a</mi><mi>x</mi></mrow></msup><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><msup><mi>e</mi><mrow><mi>a</mi><mi>x</mi></mrow></msup><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>b</mi><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mi>C</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\int e^{ax}\cos(bx)\,dx&amp;=\frac{e^{ax}[a\cos(bx)+b\sin(bx)]}{a^2+b^2}+C,\\
+\int e^{ax}\sin(bx)\,dx&amp;=\frac{e^{ax}[a\sin(bx)-b\cos(bx)]}{a^2+b^2}+C.
+\end{aligned}</annotation></semantics></math></span> Both identities can be
+checked directly by differentiation.</p>
+<h2 class="unnumbered" id="additional-useful-integration-forms">6.
+Additional useful integration forms</h2>
+<h3 class="unnumbered" id="trigonometric-identities">Trigonometric
+identities</h3>
+<p>Before integrating a trigonometric expression, it may be useful to
+apply one of the following identities:
+<span class="equation" id="equation-30" tabindex="0" role="group" aria-label="Displayed equation 30 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msup><mo>sin</mo><mn>2</mn></msup><mi>x</mi><mo>+</mo><msup><mo>cos</mo><mn>2</mn></msup><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>1</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msup><mo>sin</mo><mn>2</mn></msup><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>2</mn></mfrac><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msup><mo>cos</mo><mn>2</mn></msup><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>2</mn></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\sin^2 x+\cos^2 x&amp;=1,\\
+\sin^2 x&amp;=\frac{1-\cos(2x)}{2},\\
+\cos^2 x&amp;=\frac{1+\cos(2x)}{2}.
+\end{aligned}</annotation></semantics></math></span></p>
+<p><strong>Problem.</strong> Evaluate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><msup><mo>sin</mo><mn>2</mn></msup><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int \sin^2 x\,dx</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Replace
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mo>sin</mo><mn>2</mn></msup><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin^2 x</annotation></semantics></math>
+by its double-angle expression and integrate:
+<span class="equation" id="equation-31" tabindex="0" role="group" aria-label="Displayed equation 31 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><msup><mo>sin</mo><mn>2</mn></msup><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>∫</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>−</mo><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mi>x</mi><mn>2</mn></mfrac><mo>−</mo><mfrac><mrow><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>4</mn></mfrac><mo>+</mo><mi>C</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\int\sin^2 x\,dx&amp;=\frac12\int[1-\cos(2x)]\,dx\\
+&amp;=\frac{x}{2}-\frac{\sin(2x)}{4}+C.
+\end{aligned}</annotation></semantics></math></span></p>
+<h3 class="unnumbered" id="inverse-trigonometric-forms">Inverse
+trigonometric forms</h3>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&gt;0</annotation></semantics></math>,
+the following integrals arise frequently:
+<span class="equation" id="equation-32" tabindex="0" role="group" aria-label="Displayed equation 32 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>1</mn><mi>a</mi></mfrac><mo>arctan</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>x</mi><mi>a</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>C</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mo>∫</mo><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mfrac></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo>arcsin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>x</mi><mi>a</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>C</mi><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>&lt;</mo><mi>a</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\int\frac{dx}{x^2+a^2}&amp;=\frac1a\arctan\left(\frac{x}{a}\right)+C,\\
+\int\frac{dx}{\sqrt{a^2-x^2}}&amp;=\arcsin\left(\frac{x}{a}\right)+C,\qquad |x|&lt;a.
+\end{aligned}</annotation></semantics></math></span> The first form is
+particularly important for rational integrals with irreducible quadratic
+denominators.</p>
+<p><strong>Problem.</strong> Evaluate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>13</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\int\frac{dx}{x^2+4x+13}</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Complete the square in the denominator:
+<span class="equation" id="equation-33" tabindex="0" role="group" aria-label="Displayed equation 33 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>13</mn><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>9</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">x^2+4x+13=(x+2)^2+9.</annotation></semantics></math></span>
+With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>x</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">u=x+2</annotation></semantics></math>,
+we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">du=dx</annotation></semantics></math>.
+The inverse tangent formula with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">a=3</annotation></semantics></math>
+gives
+<span class="equation" id="equation-34" tabindex="0" role="group" aria-label="Displayed equation 34 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>13</mn></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>arctan</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow><mn>3</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>C</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\int\frac{dx}{x^2+4x+13}=\frac13\arctan\left(\frac{x+2}{3}\right)+C.</annotation></semantics></math></span></p>
+<h3 class="unnumbered" id="rational-functions">Rational functions</h3>
+<p>A rational function is a quotient of polynomials. If direct
+substitution does not apply, first check whether polynomial division is
+necessary and whether the denominator can be factored. Partial fraction
+decomposition can then reduce the integral to simpler terms. A separate
+set of notes covers this technique in detail.</p>
+<h2 class="unnumbered"
+id="definite-integrals-and-the-fundamental-theorem-of-calculus">7.
+Definite integrals and the Fundamental Theorem of Calculus</h2>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+is continuous on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a,b]</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+is an antiderivative of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>,
+the Fundamental Theorem of Calculus gives
+<span class="equation" id="equation-35" tabindex="0" role="group" aria-label="Displayed equation 35 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_a^b f(x)\,dx=F(b)-F(a).</annotation></semantics></math></span>
+We use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>a</mi><mi>b</mi></msubsup><annotation encoding="application/x-tex">[F(x)]_a^b</annotation></semantics></math>
+to denote
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F(b)-F(a)</annotation></semantics></math>.
+The constant of integration cancels, so it is not included in the final
+answer.</p>
+<p><strong>Problem.</strong> Evaluate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_0^2 (3x^2+1)\,dx</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> An antiderivative is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">x^3+x</annotation></semantics></math>.
+Evaluate it at the upper limit and subtract its value at the lower
+limit:
+<span class="equation" id="equation-36" tabindex="0" role="group" aria-label="Displayed equation 36 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mi>x</mi><mo stretchy="true" form="postfix">]</mo></mrow><mn>0</mn><mn>2</mn></msubsup><mo>=</mo><mn>10</mn><mo>−</mo><mn>0</mn><mo>=</mo><mn>10</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_0^2(3x^2+1)\,dx=[x^3+x]_0^2=10-0=10.</annotation></semantics></math></span></p>
+<p><strong>Problem.</strong> Evaluate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mn>2</mn><mi>x</mi><msup><mi>e</mi><msup><mi>x</mi><mn>2</mn></msup></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_0^1 2xe^{x^2}\,dx</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">u=x^2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mn>2</mn><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">du=2x\,dx</annotation></semantics></math>.
+When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u=0</annotation></semantics></math>;
+when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x=1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">u=1</annotation></semantics></math>.
+Hence,
+<span class="equation" id="equation-37" tabindex="0" role="group" aria-label="Displayed equation 37 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mn>2</mn><mi>x</mi><msup><mi>e</mi><msup><mi>x</mi><mn>2</mn></msup></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msup><mi>e</mi><mi>u</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mo>=</mo><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>e</mi><mi>u</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><mn>0</mn><mn>1</mn></msubsup><mo>=</mo><mi>e</mi><mo>−</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_0^1 2xe^{x^2}\,dx=\int_0^1 e^u\,du=[e^u]_0^1=e-1.</annotation></semantics></math></span>
+For a definite integral, either change the bounds to match the new
+variable or return to the original variable before evaluating; do not
+mix variables and bounds.</p>
+<p><strong>Problem.</strong> Evaluate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>x</mi><msup><mi>e</mi><mi>x</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_0^1 xe^x\,dx</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Using integration by parts with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">u=x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>v</mi><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dv=e^x\,dx</annotation></semantics></math>,
+<span class="equation" id="equation-38" tabindex="0" role="group" aria-label="Displayed equation 38 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>x</mi><msup><mi>e</mi><mi>x</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mi>x</mi><msup><mi>e</mi><mi>x</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><mn>0</mn><mn>1</mn></msubsup><mo>−</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msup><mi>e</mi><mi>x</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>e</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>e</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\int_0^1 xe^x\,dx&amp;=[xe^x]_0^1-\int_0^1 e^x\,dx\\
+&amp;=e-(e-1)=1.
+\end{aligned}</annotation></semantics></math></span></p>
+<h2 class="unnumbered" id="improper-integrals">8. Improper
+integrals</h2>
+<p>An improper integral involves an infinite limit of integration or an
+unbounded integrand. For a continuous function on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[a,\infty)</annotation></semantics></math>,
+define
+<span class="equation" id="equation-39" tabindex="0" role="group" aria-label="Displayed equation 39 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>∞</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><munder><mo>lim</mo><mrow><mi>R</mi><mo>→</mo><mi>∞</mi></mrow></munder><msubsup><mo>∫</mo><mi>a</mi><mi>R</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_a^\infty f(x)\,dx=\lim_{R\to\infty}\int_a^R f(x)\,dx.</annotation></semantics></math></span>
+The integral converges if this limit exists and is finite. Otherwise, it
+diverges. At a finite singular endpoint or an interior singularity, take
+the appropriate one-sided limits; at an interior singularity both
+resulting integrals must converge separately.</p>
+<p><strong>Problem.</strong> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s&gt;0</annotation></semantics></math>,
+evaluate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mi>−</mi><mi>s</mi><mi>t</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\int_0^\infty e^{-st}\,dt</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Introduce a finite upper limit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+and then let it approach infinity:
+<span class="equation" id="equation-40" tabindex="0" role="group" aria-label="Displayed equation 40 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mi>−</mi><mi>s</mi><mi>t</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mo>lim</mo><mrow><mi>R</mi><mo>→</mo><mi>∞</mi></mrow></munder><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mfrac><msup><mi>e</mi><mrow><mi>−</mi><mi>s</mi><mi>t</mi></mrow></msup><mi>s</mi></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mn>0</mn><mi>R</mi></msubsup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mo>lim</mo><mrow><mi>R</mi><mo>→</mo><mi>∞</mi></mrow></munder><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>s</mi><mi>R</mi></mrow></msup></mrow><mi>s</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><mi>s</mi></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\int_0^\infty e^{-st}\,dt
+&amp;=\lim_{R\to\infty}\left[-\frac{e^{-st}}{s}\right]_0^R\\
+&amp;=\lim_{R\to\infty}\frac{1-e^{-sR}}{s}=\frac1s.
+\end{aligned}</annotation></semantics></math></span> The condition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s&gt;0</annotation></semantics></math>
+ensures the exponential tends to zero. For real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s\le0</annotation></semantics></math>
+the integral diverges. This calculation is the Laplace transform of the
+constant function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>.</p>
+<p><strong>Problem.</strong> Determine whether
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mi>∞</mi></msubsup><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\int_1^\infty \frac{dx}{x}</annotation></semantics></math>
+converges.</p>
+<p><strong>Solution.</strong> By the logarithmic formula,
+<span class="equation" id="equation-41" tabindex="0" role="group" aria-label="Displayed equation 41 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mi>∞</mi></msubsup><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mi>x</mi></mfrac><mo>=</mo><munder><mo>lim</mo><mrow><mi>R</mi><mo>→</mo><mi>∞</mi></mrow></munder><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mo>ln</mo><mi>x</mi><mo stretchy="true" form="postfix">]</mo></mrow><mn>1</mn><mi>R</mi></msubsup><mo>=</mo><munder><mo>lim</mo><mrow><mi>R</mi><mo>→</mo><mi>∞</mi></mrow></munder><mo>ln</mo><mi>R</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_1^\infty\frac{dx}{x}=\lim_{R\to\infty}[\ln x]_1^R=\lim_{R\to\infty}\ln R.</annotation></semantics></math></span>
+Since the limit is infinite, the integral diverges.</p>
+<h2 class="unnumbered" id="applications-to-differential-equations">9.
+Applications to differential equations</h2>
+<p><strong>Problem.</strong> Solve
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>′</mi><mo>=</mo><mn>3</mn><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">y&#39;=3t^2-2t</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">y(0)=4</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Integrate both sides with respect to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>:
+<span class="equation" id="equation-42" tabindex="0" role="group" aria-label="Displayed equation 42 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>t</mi><mn>3</mn></msup><mo>−</mo><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">y=t^3-t^2+C.</annotation></semantics></math></span>
+The initial condition gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">C=4</annotation></semantics></math>.
+Therefore,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>t</mi><mn>3</mn></msup><mo>−</mo><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">y=t^3-t^2+4</annotation></semantics></math>.</p>
+<p><strong>Problem.</strong> Solve
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>′</mi><mo>=</mo><mn>2</mn><mi>t</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">y&#39;=2ty</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">y(0)=3</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> On an interval where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y\ne0</annotation></semantics></math>,
+divide by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+and integrate:
+<span class="equation" id="equation-43" tabindex="0" role="group" aria-label="Displayed equation 43 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mn>1</mn><mi>y</mi></mfrac><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>2</mn><mi>t</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mo>ln</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\frac{1}{y}\frac{dy}{dt}&amp;=2t,\\
+\ln|y|&amp;=t^2+C.
+\end{aligned}</annotation></semantics></math></span> Exponentiation and
+absorption of the sign into an arbitrary constant give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>K</mi><msup><mi>e</mi><msup><mi>t</mi><mn>2</mn></msup></msup></mrow><annotation encoding="application/x-tex">y=Ke^{t^2}</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">K\ne0</annotation></semantics></math>.
+The solution
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y=0</annotation></semantics></math>,
+excluded by division, is also a solution of the differential equation.
+The initial condition gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">K=3</annotation></semantics></math>,
+so
+<span class="equation" id="equation-44" tabindex="0" role="group" aria-label="Displayed equation 44 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>3</mn><msup><mi>e</mi><msup><mi>t</mi><mn>2</mn></msup></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">y(t)=3e^{t^2}.</annotation></semantics></math></span></p>
+<p><strong>Problem.</strong> Solve
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>′</mi><mo>+</mo><mn>2</mn><mi>y</mi><mo>=</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">y&#39;+2y=t</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y(0)=1</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Multiply the differential equation by the
+integrating factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup><annotation encoding="application/x-tex">e^{2t}</annotation></semantics></math>:
+<span class="equation" id="equation-45" tabindex="0" role="group" aria-label="Displayed equation 45 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>′</mi><mo>=</mo><mi>t</mi><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">(e^{2t}y)&#39;=te^{2t}.</annotation></semantics></math></span>
+Integrate both sides with respect to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.
+The integral on the right is of the same form as the first problem in
+Section 5 (Integration by parts):
+<span class="equation" id="equation-46" tabindex="0" role="group" aria-label="Displayed equation 46 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup><mi>y</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mi>t</mi><mn>2</mn></mfrac><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup><mo>−</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup><mo>+</mo><mi>C</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>y</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mi>t</mi><mn>2</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mi>C</mi><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+e^{2t}y&amp;=\frac{t}{2}e^{2t}-\frac14e^{2t}+C,\\
+y&amp;=\frac{t}{2}-\frac14+Ce^{-2t}.
+\end{aligned}</annotation></semantics></math></span> The initial condition
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>=</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>4</mn><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">1=-1/4+C</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>5</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">C=5/4</annotation></semantics></math>.
+The required solution is
+<span class="equation" id="equation-47" tabindex="0" role="group" aria-label="Displayed equation 47 (scroll horizontally if needed)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mi>t</mi><mn>2</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>5</mn><mn>4</mn></mfrac><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">y(t)=\frac{t}{2}-\frac14+\frac54e^{-2t}.</annotation></semantics></math></span></p>
+<h2 class="unnumbered" id="choosing-an-integration-technique">10.
+Choosing an integration technique</h2>
+<ol>
+<li><p>Simplify the integrand algebraically and look for a basic
+integration formula.</p></li>
+<li><p>If an inner function and its derivative occur together, try
+substitution.</p></li>
+<li><p>If the integrand is a product involving a polynomial, logarithm,
+exponential or trigonometric function, consider integration by parts if
+substitution does not apply.</p></li>
+<li><p>If the integrand is rational, check polynomial division,
+factorization and partial fractions.</p></li>
+<li><p>For trigonometric powers, consider identities before choosing a
+substitution.</p></li>
+</ol>
+<p>Not every integral has an elementary antiderivative. A technique that
+fails does not necessarily mean that the integral was set up
+incorrectly.</p>
+</main>
+</div>
+</body>
+</html>
